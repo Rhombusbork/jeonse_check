@@ -4,7 +4,7 @@ ok: width 320: scrollWidth 320
 ok: width 360: scrollWidth 360
 ok: width 768: scrollWidth 768
 ok: width 1280: scrollWidth 1280
-ok: keyboard: reached 165/165 controls
+ok: keyboard: reached 167/167 controls
 ok: focus visible: 0 without ring []
 ok: target size 24px (non-inline): 0 small []
 ok: 1.4.12 text spacing @320: scrollWidth 320, body font 17->17px, clipped []

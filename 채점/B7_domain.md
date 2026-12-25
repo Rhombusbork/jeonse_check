@@ -1,7 +1,7 @@
 # B7 Domain best practice (NN/g) — items (sources fetched 2026-12-26)
 Sources: T = https://www.nngroup.com/articles/tabs-used-right/ (stage tabs) · A = https://www.nngroup.com/articles/accordions-on-desktop/ (case cards, details) · P = https://www.nngroup.com/articles/plain-language-experts/ (all prose).
-Format: result · # · item · evidence. Before 52/64 (81%) → after 60/64 (94%), 7 n/a.
-Next action (L2): shorten the 13 case sentences over 20 words in `조사/사례.md` (how/why fields; measure with the node one-liner in 개선기록 R7), rebuild with tools/build_data.py, then re-score P8/P16 → 62/64.
+Format: result · # · item · evidence. Before 52/64 (81%) → R7 60/64 (94%) → R8 62/64 (97%), 7 n/a.
+Next action (L2): B7 done (2 justified fails). Go to B8: read `~/kitbag/4_디자인/피드백_모아보기.md` whole, make each line an item in `채점/B8_taste.md`, score with evidence.
 
 ## T tabs (20 pass / 2 fail / 3 n/a)
 pass · T1 clear groupings · 5 stages by time (계약 전 … 만기)
@@ -54,13 +54,13 @@ pass · P2/P3 familiar words, no slang · yes
 fail→fixed · P4 define unfamiliar terms · 대항력 (6 uses) and 당해세 (3) undefined → glossary line in 서류 떼는 곳, verified on law.go.kr (주택임대차보호법 제3조① 시행 2026-01-02; 국세기본법 제35조③ 시행 2026-10-02)
 pass · P5/P6 jargon only where needed, extras in another layer · details
 pass · P7 succinct · median 9 words per sentence
-fail (open) · P8 sentences ≤ 15–20 words · case prevent lists → bullets fixed; 13 case how/why units still > 20 words (max 45)
+fail→fixed · P8 sentences ≤ 15–20 words · R7 prevent → bullets; R8 re-measure (split at '. ', words by space) found 6 case sentences 16–29 words (how/notes; R7's "13, max 45" counted whole fields) → split, max now 14 (bullets max 15)
 pass · P9/P10 one idea per paragraph, no filler · yes
 n/a · P11 half of print words · no print edition
 pass · P12 revised · R1–R6 edits
 n/a · P13/P14 grade level · no validated Korean grade formula; sentence length used instead
 pass · P15 measure readability · node one-liner (word counts) each round
-fail (open) · P16 shorten when too high · same 13 sentences as P8
+fail→fixed · P16 shorten when too high · same 6 sentences as P8, split in 조사/사례.md (R8)
 pass · P17 informative headings · numbered h2/h3
 fail→fixed · P18 lists/tables for complex content · comma-joined "막을 방법" → bullet list via splitList() (app.js:46, test_app.js)
 pass · P19/P20 white space, key words bold · yes
