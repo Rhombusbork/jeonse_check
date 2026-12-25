@@ -42,7 +42,7 @@ for blk in re.split(r'\n## ', txt)[1:]:
         summary = [clean(l[2:]) for l in rest if l.startswith('- ')]; continue
     m = re.match(r'(\d+)\. (.+)', title)
     c = {"n": int(m[1]), "title": m[2].strip(), "src": []}
-    keys = {"수법": "how", "수법·사건": "how", "왜 서류가 맞았나": "why", "막을 방법": "prevent"}
+    keys = {"수법": "how", "수법·사건": "how", "왜 서류가 맞았나": "why", "막을 방법": "prevent", "종류": "kind"}
     for l in rest:
         if not l.startswith('- '): continue
         k, _, v = l[2:].partition(':')

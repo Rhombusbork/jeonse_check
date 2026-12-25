@@ -187,7 +187,7 @@ if (typeof document !== "undefined") (function () {
   var cl = document.getElementById("case-list");
   D.cases.forEach(function (c) {
     var d = el("details", { cls: "card case", id: "case-" + c.n }, [
-      el("summary", {}, [el("span", { cls: "num", text: String(c.n) }), " " + c.title]),
+      el("summary", {}, [el("span", { cls: "num", text: String(c.n) }), " " + c.title + " ", el("span", { cls: "kind", text: c.kind || "" })]), /* C: 수법 tag as a small slip of paper */
       el("dl", {}, [
         el("dt", { text: "수법" }), el("dd", { text: c.how || "" }),
         el("dt", { text: "왜 서류가 맞았나" }), el("dd", { text: c.why || "" }),
@@ -204,6 +204,21 @@ if (typeof document !== "undefined") (function () {
   allBtn.addEventListener("click", function () { var open = allBtn.textContent === "사례 모두 펼치기"; caseBoxes().forEach(function (d) { d.open = open; }); syncAll(); });
   cl.addEventListener("toggle", syncAll, true);
   cl.parentNode.insertBefore(el("p", { cls: "all" }, [allBtn]), cl);
+
+  /* filter cases by 수법 kind (one pressed at a time; "모두" shows all) */
+  var kinds = [], fbar = el("div", { cls: "kinds", role: "group", "aria-label": "수법 종류로 거르기" });
+  D.cases.forEach(function (c) { if (c.kind && kinds.indexOf(c.kind) < 0) kinds.push(c.kind); });
+  function setKind(k) {
+    fbar.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-k") === k ? "true" : "false"); });
+    caseBoxes().forEach(function (d, i) { d.hidden = k !== "" && D.cases[i].kind !== k; });
+  }
+  [""].concat(kinds).forEach(function (k) {
+    var n = k ? D.cases.filter(function (c) { return c.kind === k; }).length : D.cases.length;
+    var b = el("button", { type: "button", cls: "tg", "data-k": k, "aria-pressed": k ? "false" : "true", text: (k || "모두") + " " + n });
+    b.addEventListener("click", function () { setKind(k); });
+    fbar.appendChild(b);
+  });
+  cl.parentNode.insertBefore(fbar, cl);
 
   /* print: open every accordion and print every stage, then put things back (NN/g: expand at print) */
   var wasOpen = [], printStages = el("div", { cls: "print-only", id: "print-stages" });
@@ -256,7 +271,7 @@ if (typeof document !== "undefined") (function () {
   });
   function openHash() { /* #case-N opens its card on load, on hash change, and on a repeat click */
     var m = /^#case-\d+$/.exec(location.hash), t = m && document.getElementById(location.hash.slice(1));
-    if (t && t.tagName === "DETAILS") { t.open = true; t.scrollIntoView(); }
+    if (t && t.tagName === "DETAILS") { if (t.hidden) setKind(""); t.open = true; t.scrollIntoView(); }
   }
   window.addEventListener("hashchange", openHash);
   document.addEventListener("click", function (e) {

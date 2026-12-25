@@ -28,3 +28,17 @@ Weighted 6.8 → 7.15 (7.2). Screens R11_전/후_*.png.
 1. Case cards: one visual tag per 수법 type, matching the paper motif. (Creativity)
 2. Wide screens: sticky mini-TOC so the 5 sections stay reachable. (Usability)
 3. Memo looks like a checklist sheet (paper motif carried through). (Creativity + Design)
+
+## R12
+| Axis | before | after | Why |
+|---|---|---|---|
+| Design | 7 | 7 | Tags fit the system; but the filter row takes 4 lines on 360px (R12_후_360.png) |
+| Usability | 8.5 | 8.5 | Filter by 수법 kind (counts on buttons, deep link #case-N clears a hiding filter) helps, but small for one list of 14 |
+| Creativity | 5 | 5.5 | Paper motif carried to case cards: each 수법 tag is a folded-corner slip |
+| Content | 8 | 8 | 6 kinds grouped by this site, said so in 조사/사례.md:6 (no new facts) |
+Weighted 7.15 → 7.25 (7.3). Screens R12_전/후_360.png, R12_전/후_1280_dark.png.
+
+## Next 3 (in order)
+1. Wide screens: sticky mini-TOC so the 5 sections stay reachable. (Usability)
+2. Memo looks like a checklist sheet (paper motif carried through). (Creativity + Design)
+3. Mobile: fold the 수법 filter row into one scrollable line or a short label row. (Design)
