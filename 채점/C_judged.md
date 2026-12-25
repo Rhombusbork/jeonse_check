@@ -42,3 +42,17 @@ Weighted 7.15 → 7.25 (7.3). Screens R12_전/후_360.png, R12_전/후_1280_dark
 1. Wide screens: sticky mini-TOC so the 5 sections stay reachable. (Usability)
 2. Memo looks like a checklist sheet (paper motif carried through). (Creativity + Design)
 3. Mobile: fold the 수법 filter row into one scrollable line or a short label row. (Design)
+
+## R13
+| Axis | before | after | Why |
+|---|---|---|---|
+| Design | 7 | 7 | Rail uses existing tokens (muted text, accent bar); no new visual idea |
+| Usability | 8.5 | 9 | ≥1240px: the 5-section TOC stays fixed in the empty left margin; section being read is bold with an accent bar (aria-current="location"). Long single page no longer loses the map (R13_후_1280.png, R13_후_1280_dark_end.png "5. 출처") |
+| Creativity | 5.5 | 5.5 | — |
+| Content | 8 | 8 | — |
+Weighted 7.25 → 0.4·7+0.3·9+0.2·5.5+0.1·8 = 7.4.
+
+## Next 3 (in order)
+1. Memo looks like a checklist sheet (paper motif carried through). (Creativity + Design)
+2. Mobile: fold the 수법 filter row into one scrollable line. (Design)
+3. Header: give the page one distinctive first-screen element (e.g. 5-stage time line as the hero instead of plain text). (Design + Creativity)

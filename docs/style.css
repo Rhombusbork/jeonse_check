@@ -134,3 +134,11 @@ ul.steps { margin: 2px 0 0; padding-left: 1.2em; }
 .card.pair[data-v="다름"] { border-left-color: var(--no); }
 .card.pair[data-v="모름"] { border-left-color: var(--muted); }
 @media print { .card.pair { border-left-width: 1px; } }
+/* C usability: rail TOC — at >=1240px the 5-section TOC sits fixed in the left margin (outside the 860px column), current section bold with a bar */
+@media screen and (min-width: 1240px) {
+  .top nav { position: fixed; top: 24px; left: calc(50% - 430px - 204px); width: 188px; max-height: calc(100vh - 48px); overflow-y: auto; } /* 200% font: scroll inside, never off-screen */
+  .top .toc { flex-direction: column; gap: 4px; margin: 0; font-size: var(--small); border-left: 2px solid var(--line); }
+  .top .toc a { display: block; padding: 4px 0 4px 12px; margin-left: -2px; border-left: 2px solid transparent; color: var(--muted); }
+  .top .toc a:visited { color: var(--muted); }
+  .top .toc a[aria-current] { color: var(--fg); font-weight: 700; border-left-color: var(--accent); }
+}

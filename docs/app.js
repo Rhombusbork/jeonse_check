@@ -328,6 +328,17 @@ if (typeof document !== "undefined") (function () {
     return "언론";
   }
   D.sources.forEach(function (s) { sb.appendChild(el("li", {}, [el("span", { cls: "kind", text: kind(s.url) }), " ", link(s.url), el("span", { cls: "used", text: " · " + s.used.join(", ") })])); });
+  /* C usability: on wide screens the TOC stays beside the page (style.css "rail"); mark the section being read */
+  var tocLinks = [].slice.call(document.querySelectorAll(".toc a"));
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        tocLinks.forEach(function (a) { if (a.getAttribute("href") === "#" + e.target.id) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current"); });
+      });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    tocLinks.forEach(function (a) { var t = document.querySelector(a.getAttribute("href")); if (t) io.observe(t); });
+  }
   document.documentElement.classList.remove("loading");
   openHash();
 })();
