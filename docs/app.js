@@ -257,7 +257,13 @@ if (typeof document !== "undefined") (function () {
 
   /* 5. 출처 */
   var sb = document.getElementById("source-list");
-  D.sources.forEach(function (s) { sb.appendChild(el("li", {}, [link(s.url), el("span", { cls: "used", text: " · " + s.used.join(", ") })])); });
+  function kind(u) { /* Stanford credibility #1/#3: say what kind of source it is, so readers can weigh it */
+    var h = host(u);
+    if (/\.go\.kr$|^khug\.or\.kr$|^elaw\.klri\.re\.kr$|^gov\.kr$|^vworld\.kr$|^realtyprice\.kr$/.test(h)) return "공식";
+    if (/^lawtalk\.co\.kr$/.test(h)) return "변호사 해설";
+    return "언론";
+  }
+  D.sources.forEach(function (s) { sb.appendChild(el("li", {}, [el("span", { cls: "kind", text: kind(s.url) }), " ", link(s.url), el("span", { cls: "used", text: " · " + s.used.join(", ") })])); });
   document.documentElement.classList.remove("loading");
   openHash();
 })();

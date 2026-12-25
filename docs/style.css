@@ -99,3 +99,5 @@ textarea { width: 100%; font: inherit; color: var(--fg); background: var(--card)
   body.print-memo > *:not(.print-only) { display: none !important; }
   body.print-memo .print-only { display: block; white-space: pre-wrap; font: 11pt/1.6 system-ui, sans-serif; }
 }
+.sources .kind { display: inline-block; font-size: var(--small); background: var(--chip); border-radius: 6px; padding: 0 6px; } /* source type (Stanford #1/#3) */
+.foot p + p { margin-top: 4px; }
