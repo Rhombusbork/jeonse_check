@@ -51,13 +51,13 @@ pass · No password-manager trigger · autocomplete=off
 ## Performance
 pass · Throttle when profiling · Lighthouse mobile (simulated 4G + 4× CPU) perf 100
 pass · Minimize layout work · one render pass; main hidden until drawn (boot.js) → CLS 0
-fail · Device/browser matrix (Safari) · not yet run in WebKit → next: add webkit pass to score_gates
+pass · Device/browser matrix (Safari) · WebKit 27.2 run in score_gates.py at 360/1280: no errors, no overflow, tab click works
 ## Design
 fail(justified) · Layered shadows · flat bordered cards on purpose: print-friendly document tool, shadows add nothing in print/dark; kept
 pass · Crisp borders · 1px --line borders, controls 3:1 --edge
 pass · Nested radii · card 12px ⊃ button 8px
 pass · Hue consistency · neutral warm greys throughout
-fail · Minimum contrast (APCA) · only WCAG 2 checked (contrast.py) → next: add APCA Lc to contrast.py
+pass · Minimum contrast (APCA) · contrast.py now gates APCA Lc (body ≥75, small/secondary ≥60, borders ≥15); dark muted/accent/no lightened (were Lc 49–58)
 pass · Interactions increase contrast · button:hover border → --fg; primary hover brightness
 pass · theme-color · light/dark meta added
 pass · color-scheme · `:root { color-scheme: light dark }`

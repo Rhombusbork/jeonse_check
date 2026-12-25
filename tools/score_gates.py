@@ -47,6 +47,30 @@ with sync_playwright() as p:
     small = pg.evaluate("[...document.querySelectorAll('a[href],button,input,select,textarea,summary')].filter(e=>e.checkVisibility()).map(e=>[e,e.getBoundingClientRect()]).filter(([e,r])=>(r.width<24||r.height<24) && getComputedStyle(e).display!=='inline').slice(0,8).map(([e,r])=>e.tagName+':'+(e.id||e.textContent.trim().slice(0,15))+' '+Math.round(r.width)+'x'+Math.round(r.height))")
     log(f"target size 24px (non-inline): {len(small)} small {small}", bool(small))
     b.close()
+    # WebKit (Safari engine): page errors / CSP console errors, widths, one tab + toggle interaction
+    try:
+        # No sudo here: WebKit's missing system libs are unpacked (apt-get download + dpkg -x) into ~/.cache/jeonse_tools/wkdeps,
+        # and ~/.cache/jeonse_tools/wk/pw_run.sh is a copy of Playwright's launcher whose MiniBrowser wrapper adds that lib dir.
+        wkexe = f"{T}/wk/pw_run.sh"
+        os.environ["PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS"] = "1"
+        wk = p.webkit.launch(executable_path=wkexe) if os.path.exists(wkexe) else p.webkit.launch()
+        for w in (360, 1280):
+            errs = []
+            pg = wk.new_page(viewport={"width": w, "height": 800})
+            pg.on("pageerror", lambda e: errs.append(str(e)[:120]))
+            pg.on("console", lambda m: m.type == "error" and errs.append(m.text[:120]))
+            pg.goto(url); pg.wait_for_timeout(300)
+            sw = pg.evaluate("document.documentElement.scrollWidth")
+            tabs = pg.locator('[role="tab"]')
+            ok_tab = True
+            if tabs.count() > 1:
+                tabs.nth(1).click(); pg.wait_for_timeout(100)
+                ok_tab = tabs.nth(1).get_attribute("aria-selected") == "true"
+            log(f"webkit {w}: scrollWidth {sw}, errors {errs[:3]}, tab click {'ok' if ok_tab else 'BROKEN'}", sw > w or bool(errs) or not ok_tab)
+            pg.close()
+        wk.close()
+    except Exception as e:
+        log(f"webkit: could not run ({str(e)[:200]})", True)
 lh = f"{T}/node_modules/.bin/lighthouse"
 import tempfile, time, socket
 tmp = tempfile.mkdtemp(prefix="lh_")
