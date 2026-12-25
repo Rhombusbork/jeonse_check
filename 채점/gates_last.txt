@@ -4,7 +4,7 @@ ok: width 320: scrollWidth 320
 ok: width 360: scrollWidth 360
 ok: width 768: scrollWidth 768
 ok: width 1280: scrollWidth 1280
-ok: keyboard: reached 174/174 controls
+ok: keyboard: reached 179/179 controls
 ok: focus visible: 0 without ring []
 ok: target size 24px (non-inline): 0 small []
 ok: 1.4.12 text spacing @320: scrollWidth 320, body font 17->17px, clipped []
@@ -14,5 +14,5 @@ ok: 1.4.4 user font 200% @1280: scrollWidth 1280, body font 17->34px, clipped []
 ok: deep link #case-3 opens its card: True
 ok: webkit 360: scrollWidth 360, errors [], tab click ok
 ok: webkit 1280: scrollWidth 1280, errors [], tab click ok
-ok: lighthouse mobile: {'performance': 100, 'accessibility': 100, 'best-practices': 100, 'seo': '92 (robots-txt CSP exception)'} LCP 1.35s CLS 0.000 TBT 0ms; audits<1: ['robots-txt', 'llms-txt', 'ard-schema', 'network-dependency-tree-insight']
-ok: lighthouse desktop: {'performance': 100, 'accessibility': 100, 'best-practices': 100, 'seo': '92 (robots-txt CSP exception)'} LCP 0.32s CLS 0.000 TBT 0ms; audits<1: ['robots-txt', 'llms-txt', 'ard-schema', 'network-dependency-tree-insight']
+ok: lighthouse mobile: {'performance': 100, 'accessibility': 100, 'best-practices': 100, 'seo': '92 (robots-txt CSP exception)'} LCP 1.35s CLS 0.000 TBT 22ms; audits<1: ['robots-txt', 'llms-txt', 'ard-schema', 'network-dependency-tree-insight']
+ok: lighthouse desktop: {'performance': 100, 'accessibility': 100, 'best-practices': 100, 'seo': '92 (robots-txt CSP exception)'} LCP 0.36s CLS 0.000 TBT 0ms; audits<1: ['robots-txt', 'llms-txt', 'ard-schema', 'network-dependency-tree-insight']

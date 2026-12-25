@@ -70,3 +70,17 @@ Weighted 7.4 → 0.4·7+0.3·9+0.2·6+0.1·8 = 7.5. Screens R14_전/후_360.png,
 1. Header: 5-stage time line as the first-screen hero (one distinctive element). (Design + Creativity)
 2. Mobile: fold the 수법 filter row into one scrollable line. (Design)
 3. Type scale check: h1/h2/lead sizes on 1280 feel flat — give h1 more weight/size contrast. (Design)
+
+## R15
+| Axis | before | after | Why |
+|---|---|---|---|
+| Design | 7 | 7.5 | First screen now has one distinctive element: 5-stage time line (numbered circles on a line, pair counts) right under the title (R15_후_360.png, R15_후_1280_dark.png). Also fixed an R14 CSS bug: stray `.chip` before a comment made the rule `.chip .sheet`, so the memo sheet border and folded corner never rendered |
+| Usability | 9 | 9 | Time line links open that stage, move focus to its tab, set #stage-N; done stage turns green with ✓ (same as tabs) |
+| Creativity | 6 | 6.5 | The site's idea (check again at each stage) is now the first thing seen, not only inside section 1 |
+| Content | 8 | 8 | Stage names and pair counts from data (8·5·5·4·5) |
+Weighted 7.5 → 0.4·7.5+0.3·9+0.2·6.5+0.1·8 = 7.8. Screens R15_전/후_360.png, R15_전/후_1280_dark.png.
+
+## Next 3 (in order)
+1. Mobile: fold the 수법 filter row into one scrollable line. (Design)
+2. Type scale: h1/h2 contrast on 1280 feels flat — larger h1, tighter lead. (Design)
+3. Desktop: hero time line and stage tabs repeat each other at 1280 — make the tabs lighter or merge. (Design)

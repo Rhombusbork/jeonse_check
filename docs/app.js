@@ -114,7 +114,7 @@ if (typeof document !== "undefined") (function () {
 
   /* 1. 시점별 대조 */
   var tabs = document.getElementById("stage-tabs"), panel = document.getElementById("stage-panel");
-  var picked = {};
+  var picked = {}, heroLinks = document.querySelectorAll(".line a");
   function showStage(i, fromUser) {
     tabs.querySelectorAll("button").forEach(function (b, j) {
       b.setAttribute("aria-selected", i === j ? "true" : "false"); b.tabIndex = i === j ? 0 : -1;
@@ -128,6 +128,7 @@ if (typeof document !== "undefined") (function () {
       var n = st.pairs.filter(function (_, k) { return picked[i + "-" + k]; }).length;
       prog.textContent = st.pairs.length + "쌍 중 " + n + "쌍 확인했어요." + (n === st.pairs.length ? " 이 시점은 다 봤어요." : "");
       tabs.children[i].classList.toggle("done", n === st.pairs.length); /* stepper: finished stage gets a check */
+      if (heroLinks[i]) heroLinks[i].classList.toggle("done", n === st.pairs.length); /* first-screen time line shows the same */
     }
     count(); panel.appendChild(prog);
     st.pairs.forEach(function (p, k) {
@@ -168,6 +169,9 @@ if (typeof document !== "undefined") (function () {
       e.preventDefault(); j %= n; showStage(j, true); tabs.children[j].focus();
     });
     tabs.appendChild(b);
+  });
+  heroLinks.forEach(function (a, i) { /* first-screen time line: open that stage and move focus to its tab */
+    a.addEventListener("click", function (e) { e.preventDefault(); showStage(i, true); document.getElementById("sijeom").scrollIntoView(); tabs.children[i].focus({ preventScroll: true }); });
   });
   var hs = /^#stage-(\d)$/.exec(location.hash), start = hs ? Math.min(+hs[1], D.stages.length) - 1 : 0;
   showStage(Math.max(start, 0));
