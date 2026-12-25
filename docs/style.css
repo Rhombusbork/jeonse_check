@@ -24,7 +24,7 @@ a[target="_blank"]::after { content: "↗" / ""; margin-left: 2px; } /* KRDS: ma
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 16px; top: 8px; background: var(--card); padding: 4px 8px; outline-offset: -3px; } /* KRDS skip link: ring inside */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-.top { border-bottom: 1px solid var(--line); padding: 24px 0 8px; }
+.top { border-bottom: 1px solid var(--line); padding: 24px 0 12px; }
 h1 { font-size: 2rem; line-height: 1.25; letter-spacing: -0.02em; font-weight: 800; margin: 0 0 6px; } /* C R16: h1 2× h2 step so the title leads */
 h2 { font-size: 1.25rem; margin: 48px 0 8px; padding-top: 8px; } /* KRDS heading gap 48 PC / 32 mobile */
 @media (max-width: 600px) { h2 { margin-top: 32px; } }
@@ -36,7 +36,7 @@ h3 { font-size: 1rem; margin: 0 0 8px; }
 .mark { width: 2.25rem; height: 2.25rem; flex: none; }
 h4 { font-size: 1rem; margin: 16px 0 4px; }
 .lead { margin: 0 0 8px; color: var(--muted); }
-.notice { font-size: var(--small); color: var(--muted); background: var(--chip); border-radius: 8px; padding: 8px 12px; }
+.notice { font-size: var(--small); color: var(--muted); border-left: 3px solid var(--edge); padding: 2px 0 2px 12px; margin: 16px 0 0; } /* C R19: a quiet margin note, not a grey box closing the first screen */
 .toc { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 0; list-style: none; margin: 12px 0; }
 .toc a { text-decoration: none; }
 .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
@@ -148,6 +148,7 @@ ul.steps { margin: 2px 0 0; padding-left: 1.2em; }
 /* C usability: rail TOC — at >=1240px the 5-section TOC sits fixed in the left margin (outside the 860px column), current section bold with a bar */
 @media screen and (min-width: 1240px) {
   .top nav { position: fixed; top: 24px; left: calc(50% - 430px - 204px); width: 188px; max-height: calc(100vh - 48px); overflow-y: auto; } /* 200% font: scroll inside, never off-screen */
+  .top { padding-bottom: 24px; } /* C R19: TOC moved to rail, header closes 24/24 */
   .top .toc { flex-direction: column; gap: 4px; margin: 0; font-size: var(--small); border-left: 2px solid var(--line); }
   .top .toc a { display: block; padding: 4px 0 4px 12px; margin-left: -2px; border-left: 2px solid transparent; color: var(--muted); }
   .top .toc a:visited { color: var(--muted); }

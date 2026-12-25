@@ -126,3 +126,17 @@ Weighted 8.2 → 0.4·8.5+0.3·9+0.2·7.5+0.1·8 = 8.4.
 1. Design: 1280 first screen still ends in a grey notice box; check vertical rhythm header→h2 (gap ~150px) and card density. (Design)
 2. Creativity: when 다름 is picked, show the band split (mismatch mark) on the papers — verdict drawn on the same picture. (Creativity)
 3. Content: ask user about expert review (B6 3a) — the one lever left for Content 9. (Content)
+
+## R19
+| Axis | before | after | Why |
+|---|---|---|---|
+| Design | 8.5 | 8.5 | 1280 first screen no longer closes on a filled grey box: the notice is a margin note (3px left rule, no fill), header bottom 8→24px at ≥1240 so it closes 24/24 like it opens; header→h2 gap unchanged at 48 (KRDS). Cleaner, but not a full step: the wide screen still leaves ~40% empty right of the 830px column (R19_전/후_1280.png, R19_후_360.png) |
+| Usability | 9 | 9 | Same words, same order; keyboard 179/179 |
+| Creativity | 7.5 | 7.5 | — |
+| Content | 8 | 8 | — |
+Weighted 8.4 → 8.4 (no gain; one more no-gain round → change approach per rubric).
+
+## Next 3 (in order)
+1. Creativity: when 다름 is picked, show the band split (mismatch mark) on the papers — verdict drawn on the same picture. (Creativity)
+2. Design: ≥1280 empty right side — try a right rail (stage progress / memo count) or widen pair grid to 3 columns. (Design)
+3. Content: ask user about expert review (B6 3a) — the one lever left for Content 9. (Content)
