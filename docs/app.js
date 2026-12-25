@@ -57,7 +57,7 @@ if (typeof document !== "undefined") (function () {
     return e;
   }
   function link(u, label) {
-    return el("a", { href: u, target: "_blank", rel: "noopener noreferrer", text: label || u.replace(/^https?:\/\/(www\.|mobile\.)?/, "") });
+    return el("a", { href: u, target: "_blank", rel: "noopener noreferrer", translate: label ? "yes" : "no", text: label || u.replace(/^https?:\/\/(www\.|mobile\.)?/, "") });
   }
   function withLinks(text) { /* text → nodes, URLs become safe links */
     var span = el("span"), parts = text.split(/(https?:\/\/[^\s·)]+)/);
@@ -85,8 +85,12 @@ if (typeof document !== "undefined") (function () {
   /* 1. 시점별 대조 */
   var tabs = document.getElementById("stage-tabs"), panel = document.getElementById("stage-panel");
   var picked = {};
-  function showStage(i) {
-    tabs.querySelectorAll("button").forEach(function (b, j) { b.setAttribute("aria-selected", i === j ? "true" : "false"); });
+  function showStage(i, fromUser) {
+    tabs.querySelectorAll("button").forEach(function (b, j) {
+      b.setAttribute("aria-selected", i === j ? "true" : "false"); b.tabIndex = i === j ? 0 : -1;
+    });
+    panel.setAttribute("aria-labelledby", "stage-tab-" + i);
+    if (fromUser) history.replaceState(null, "", "#stage-" + (i + 1)); /* deep link to the picked stage */
     panel.textContent = "";
     var st = D.stages[i];
     st.pairs.forEach(function (p, k) {
@@ -112,11 +116,18 @@ if (typeof document !== "undefined") (function () {
     });
   }
   D.stages.forEach(function (s, i) {
-    var b = el("button", { type: "button", role: "tab", "aria-selected": "false", text: (i + 1) + ". " + s.name });
-    b.addEventListener("click", function () { showStage(i); });
+    var b = el("button", { type: "button", role: "tab", id: "stage-tab-" + i, "aria-controls": "stage-panel", "aria-selected": "false", text: (i + 1) + ". " + s.name });
+    b.addEventListener("click", function () { showStage(i, true); });
+    b.addEventListener("keydown", function (e) { /* ARIA tabs: arrows/Home/End move and select */
+      var n = D.stages.length, j = { ArrowRight: i + 1, ArrowLeft: i - 1 + n, Home: 0, End: n - 1 }[e.key];
+      if (j === undefined) return;
+      e.preventDefault(); j %= n; showStage(j, true); tabs.children[j].focus();
+    });
     tabs.appendChild(b);
   });
-  showStage(0);
+  var hs = /^#stage-(\d)$/.exec(location.hash), start = hs ? Math.min(+hs[1], D.stages.length) - 1 : 0;
+  showStage(Math.max(start, 0));
+  if (hs) document.getElementById("sijeom").scrollIntoView();
   var lawBox = document.getElementById("laws");
   D.laws.forEach(function (l) {
     lawBox.appendChild(el("li", {}, [el("strong", { text: l.when }), " " + l.text + " "].concat(l.src.map(function (u) { return link(u, "출처"); }))));
@@ -152,7 +163,7 @@ if (typeof document !== "undefined") (function () {
     var checks = el("ol", { cls: "checks" }, s.checks.map(function (c, i) {
       return el("li", {}, [el("span", { text: c.q }), toggles("s" + s.id + i, function (v) { marks[i] = v; })]);
     }));
-    var result = el("div", { cls: "reveal", hidden: "" });
+    var result = el("div", { cls: "reveal", hidden: "", "aria-live": "polite" });
     var btn = el("button", { type: "button", cls: "primary", text: "정답 보기" });
     btn.addEventListener("click", function () {
       var g = gradeScenario(s.checks, marks);
@@ -200,6 +211,7 @@ if (typeof document !== "undefined") (function () {
     document.body.classList.add("print-memo"); window.print(); document.body.classList.remove("print-memo");
   });
   document.getElementById("memo-clear").addEventListener("click", function () {
+    if (memo.value && !window.confirm("메모를 모두 지울까요? 되돌릴 수 없어요.")) return;
     memo.value = ""; memo.dispatchEvent(new Event("input")); dirty = false;
   });
   window.addEventListener("beforeunload", function (e) {
@@ -209,4 +221,5 @@ if (typeof document !== "undefined") (function () {
   /* 5. 출처 */
   var sb = document.getElementById("source-list");
   D.sources.forEach(function (s) { sb.appendChild(el("li", {}, [link(s.url), el("span", { cls: "used", text: " · " + s.used.join(", ") })])); });
+  document.documentElement.classList.remove("loading");
 })();

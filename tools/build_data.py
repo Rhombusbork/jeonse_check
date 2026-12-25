@@ -3,7 +3,8 @@ import re, json, pathlib
 R = pathlib.Path(__file__).resolve().parent.parent
 url_re = re.compile(r'https?://[^\s·)`]+')
 def clean(t):  # drop markdown bold/code ticks, keep ⚠️ marks as text
-    return re.sub(r'\*\*(.+?)\*\*', r'\1', t).replace('`', '').strip()
+    t = re.sub(r'\*\*(.+?)\*\*', r'\1', t).replace('`', '').strip()
+    return re.sub(r'"([^"\n]*)"', '\u201c\\1\u201d', t)  # curly quotes (Vercel guideline)
 
 # stages from 대조목록.md
 stages, cur = [], None

@@ -5,9 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161615" media="(prefers-color-scheme: dark)">
 <meta name="description" content="전세 계약 서류를 시점마다 서로 맞춰 보는 도우미. 입력한 내용은 어디에도 저장·전송되지 않아요.">
 <title>전세 대조 도우미</title>
 <link rel="stylesheet" href="style.css">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<script src="boot.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로</a>
@@ -58,7 +62,7 @@
     <h2 id="h-memo">4. 메모장</h2>
     <p>복잡한 대조만 적어 두는 개인 메모예요. <strong>저장되지 않아요.</strong> 남기려면 내 기기에 .txt로 저장하거나 인쇄하세요. 주민등록번호·계좌번호·전화번호는 적지 마세요.</p>
     <label for="memo-text" class="sr">메모</label>
-    <textarea id="memo-text" rows="10" spellcheck="false" autocomplete="off" placeholder="예) [잔금 당일] 등기부 을구 ↔ 계약일 등기부 → 같음. 처리현황 접수 중 없음."></textarea>
+    <textarea id="memo-text" rows="10" spellcheck="false" autocomplete="off" placeholder="예) [잔금 당일] 등기부 을구 ↔ 계약일 등기부 → 같음. 처리현황 접수 중 없음…"></textarea>
     <div id="memo-warn" class="warn" role="alert" hidden>
       <p id="memo-warn-text"></p>
       <button type="button" id="memo-mask" class="primary">가리기</button>
