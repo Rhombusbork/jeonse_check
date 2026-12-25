@@ -10,7 +10,7 @@ def L(h):
     return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2]
 def r(a,b):
     a,b=L(a),L(b); return (max(a,b)+0.05)/(min(a,b)+0.05)
-pairs=[('fg','bg',4.5),('muted','bg',4.5),('muted','card',4.5),('muted','chip',4.5),('accent','bg',4.5),('accent','card',4.5),('accent-fg','accent',4.5),('bg','ok',4.5),('bg','no',4.5),('bg','muted',4.5),('fg','warn-bg',4.5),('edge','bg',3),('edge','card',3),('edge','chip',2.5)]
+pairs=[('fg','bg',4.5),('muted','bg',4.5),('muted','card',4.5),('muted','chip',4.5),('accent','bg',4.5),('accent','card',4.5),('visited','bg',4.5),('visited','card',4.5),('accent-fg','accent',4.5),('bg','ok',4.5),('bg','no',4.5),('bg','muted',4.5),('fg','warn-bg',4.5),('edge','bg',3),('edge','card',3),('edge','chip',2.5)]
 bad=0
 for name,b in zip(['light','dark'],blocks):
     t=toks(b)

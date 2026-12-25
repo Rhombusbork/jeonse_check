@@ -56,11 +56,18 @@ if (typeof document !== "undefined") (function () {
     (kids || []).forEach(function (c) { if (c) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
     return e;
   }
-  function link(u, label) {
-    return el("a", { href: u, target: "_blank", rel: "noopener noreferrer", translate: label ? "yes" : "no", text: label || u.replace(/^https?:\/\/(www\.|mobile\.)?/, "") });
+  function ext(u, text) { /* new window said in words for screen readers, ↗ for eyes (KRDS link: 새 창 열림) */
+    return el("a", { href: u, target: "_blank", rel: "noopener noreferrer", translate: "no" }, [text, el("span", { cls: "sr", text: " (새 창)" })]);
   }
-  function hostLink(u) { /* link text names where it goes (Shneiderman P33), not "출처"/"[1]" */
-    return el("a", { href: u, target: "_blank", rel: "noopener noreferrer", translate: "no", text: u.replace(/^https?:\/\/(www\.|mobile\.|m\.)?/, "").split("/")[0] });
+  function link(u) { return ext(u, u.replace(/^https?:\/\/(www\.|mobile\.)?/, "")); }
+  function host(u) { return u.replace(/^https?:\/\/(www\.|mobile\.|m\.)?/, "").split("/")[0]; }
+  function hostLinks(list) { /* text names where it goes (Shneiderman P33); same host twice → numbered (KRDS: different targets, different labels) */
+    var hs = list.map(host), seen = {};
+    return list.map(function (u, i) {
+      var many = hs.filter(function (h) { return h === hs[i]; }).length > 1;
+      seen[hs[i]] = (seen[hs[i]] || 0) + 1;
+      return ext(u, hs[i] + (many ? " (" + seen[hs[i]] + ")" : ""));
+    });
   }
   function withLinks(text) { /* text → nodes, URLs become safe links */
     var span = el("span"), parts = text.split(/(https?:\/\/[^\s·)]+)/);
@@ -142,7 +149,7 @@ if (typeof document !== "undefined") (function () {
   if (hs) document.getElementById("sijeom").scrollIntoView();
   var lawBox = document.getElementById("laws");
   D.laws.forEach(function (l) {
-    lawBox.appendChild(el("li", {}, [el("strong", { text: l.when }), " " + l.text + " "].concat(["출처: "].concat(l.src.map(hostLink)))));
+    lawBox.appendChild(el("li", {}, [el("strong", { text: l.when }), " " + l.text + " "].concat(["출처: "].concat(hostLinks(l.src)))));
   });
   var placeBox = document.getElementById("places");
   D.places.forEach(function (p) { placeBox.appendChild(el("li", {}, [withLinks(p)])); });
@@ -159,7 +166,7 @@ if (typeof document !== "undefined") (function () {
         el("dt", { text: "왜 서류가 맞았나" }), el("dd", { text: c.why || "" }),
         el("dt", { text: "막을 방법" }), el("dd", { text: c.prevent || "" })
       ].concat((c.notes || []).length ? [el("dt", { text: "더 보기" }), el("dd", { text: c.notes.join(" ") })] : [])),
-      el("p", { cls: "src" }, ["출처: "].concat(c.src.map(hostLink)))
+      el("p", { cls: "src" }, ["출처: "].concat(hostLinks(c.src)))
     ]);
     cl.appendChild(d);
   });

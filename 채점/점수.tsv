@@ -6,3 +6,4 @@ date	category	pass	fail	na	score	note
 2026-12-25	B2 Nielsen	31	0	1	100%	registry glossary added (부동산등기법 제15조② verified on law.go.kr)
 2026-12-25	B3 Shneiderman	49	1	2	98%	before 45/50=90%; fixed TOC numbers+names, host-name source links, 10→4 font sizes; P36 justified
 2026-12-25	B4 WCAG 2.2 AA	37	0	19	100%	before 32/37=86%; fixed rem font, words not colour, named toggle groups, link text, status region, #case-N deep link; 3 new gates
+2026-12-25	B5 KRDS	47	1	12	98%	before 37/48=77%; fixed 17px body, bold 700, visited colour, spacing 16, h2 gap 48/32, skip label+ring, new-window mark, numbered duplicate host labels, tel:132; font justified
