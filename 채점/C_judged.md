@@ -224,3 +224,17 @@ Weighted 0.4·9+0.3·9+0.2·9+0.1·8.5 = 8.95.
 1. Content: ask user about expert review (B6 3a) — only lever left for Content 9.
 2. Content: recheck the 7 law entries (시행일, article text) against law.go.kr once more.
 3. Creativity: practice questions (before reveal) — highlight the doc-table rows each question compares on focus.
+
+## R26
+| Axis | before | after | Why |
+|---|---|---|---|
+| Design | 9 | 9 | Unchanged (text only) |
+| Usability | 9 | 9 | Unchanged; keyboard 183/183 |
+| Creativity | 9 | 9 | — |
+| Content | 8.5 | 8.5 | 7 law entries checked against own links: 5 confirmed as written; 2024다283668 not in its links and overstated → rewritten to lawtimes 2026-01-13 (2025-12-04, 파기환송, "선순위가 있다" alone not enough); guarantee-insurance duty narrowed to 민간임대주택; HUG 2024-06 appraisal exception added. All 14 cases + 7 laws now match their sources. Not 9: no expert review |
+Weighted 0.4·9+0.3·9+0.2·9+0.1·8.5 = 8.95. Second round in a row with no gain → rubric: change approach once.
+
+## Next 3 (in order)
+1. Content, new approach (no expert needed): show 확인일 per law/case source on the site; a short "이 사이트가 판단하지 않는 것" limit note; official free legal-help routes (대한법률구조공단 132 already linked? check) — each from an official source.
+2. Content: ask user about expert review (B6 3a).
+3. Creativity: practice questions (before reveal) — highlight the doc-table rows each question compares on focus.
