@@ -24,6 +24,7 @@ for f in $(find "$D" -name '*.html'); do
   # external links need rel="noopener noreferrer"
   grep -oEi "<a [^>]*href=[\"']https?://[^>]*>" "$f" | grep -vF 'rel="noopener noreferrer"' && bad "$f: external <a> without rel"
 done
+python3 tools/contrast.py || bad "colour contrast"
 # node unit test of app.js pure functions
 if [ -f "$D/app.js" ]; then node tools/test_app.js || bad "node test"; else bad "docs/app.js missing"; fi
 # headless browser: no console errors (CSP etc.) and no request leaving the page
