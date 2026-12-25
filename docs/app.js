@@ -1,0 +1,212 @@
+/* 전세 대조 도우미 — no network, no storage. Everything lives in page memory only. */
+"use strict";
+
+/* ---------- pure functions (tested by tools/test_app.js) ---------- */
+var PATTERNS = [
+  { kind: "주민등록번호", re: /(?<!\d)(\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01]))[-\s]?([1-8])\d{6}(?!\d)/g,
+    mask: function (m, a, b) { return a + "-" + b + "******"; } },
+  { kind: "전화번호", re: /(?<!\d)(01[016789])[-\s.]?\d{3,4}[-\s.]?(\d{4})(?!\d)/g,
+    mask: function (m, a, b) { return a + "-****-" + b; } },
+  { kind: "계좌번호", re: /(?<![\d-])\d{2,6}-\d{2,6}-\d{2,7}(?:-\d{1,3})?(?![\d-])|(?<!\d)\d{10,14}(?!\d)/g,
+    mask: function (m) { var keep = 4, n = 0, total = m.replace(/\D/g, "").length;
+      return m.replace(/\d/g, function (d) { n++; return n > total - keep ? d : "*"; }); } }
+];
+
+function findSecrets(text) {
+  var found = [], taken = [];
+  PATTERNS.forEach(function (p) {
+    p.re.lastIndex = 0; var m;
+    while ((m = p.re.exec(text)) !== null) {
+      var s = m.index, e = s + m[0].length;
+      if (m[0].indexOf("*") >= 0) continue;
+      if (p.kind === "계좌번호" && m[0].replace(/\D/g, "").length < 10) continue;
+      var overlap = taken.some(function (t) { return s < t[1] && e > t[0]; });
+      if (!overlap) { taken.push([s, e]); found.push({ kind: p.kind, start: s, end: e, text: m[0] }); }
+    }
+  });
+  return found.sort(function (x, y) { return x.start - y.start; });
+}
+
+function maskSecrets(text) {
+  var hits = findSecrets(text), out = "", pos = 0;
+  hits.forEach(function (h) {
+    var p = PATTERNS.filter(function (q) { return q.kind === h.kind; })[0];
+    var re = new RegExp(p.re.source); var m = re.exec(h.text);
+    out += text.slice(pos, h.start) + p.mask.apply(null, m); pos = h.end;
+  });
+  return out + text.slice(pos);
+}
+
+function gradeScenario(checks, marks) { /* marks: {index: "맞음"|"다름"|"모름"} */
+  var right = 0;
+  checks.forEach(function (c, i) { if (marks[i] === c.a) right++; });
+  return { right: right, total: checks.length };
+}
+
+if (typeof module !== "undefined") module.exports = { findSecrets: findSecrets, maskSecrets: maskSecrets, gradeScenario: gradeScenario };
+
+/* ---------- page ---------- */
+if (typeof document !== "undefined") (function () {
+  var D = window.JEONSE_DATA, dirty = false;
+  function el(tag, attrs, kids) {
+    var e = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (k === "text") e.textContent = attrs[k]; else if (k === "cls") e.className = attrs[k]; else e.setAttribute(k, attrs[k]);
+    });
+    (kids || []).forEach(function (c) { if (c) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+    return e;
+  }
+  function link(u, label) {
+    return el("a", { href: u, target: "_blank", rel: "noopener noreferrer", text: label || u.replace(/^https?:\/\/(www\.|mobile\.)?/, "") });
+  }
+  function withLinks(text) { /* text → nodes, URLs become safe links */
+    var span = el("span"), parts = text.split(/(https?:\/\/[^\s·)]+)/);
+    parts.forEach(function (p, i) { span.appendChild(i % 2 ? link(p) : document.createTextNode(p)); });
+    return span;
+  }
+  function toggles(name, onPick) {
+    var g = el("div", { cls: "toggles", role: "group", "aria-label": "대조 결과" });
+    ["맞음", "다름", "모름"].forEach(function (v) {
+      var b = el("button", { type: "button", cls: "tg", "data-v": v, "aria-pressed": "false", text: v });
+      b.addEventListener("click", function () {
+        g.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        dirty = true; if (onPick) onPick(v);
+      });
+      g.appendChild(b);
+    });
+    return g;
+  }
+  var memo = document.getElementById("memo-text");
+  function addToMemo(line) {
+    memo.value += (memo.value && !/\n$/.test(memo.value) ? "\n" : "") + line + "\n";
+    memo.dispatchEvent(new Event("input")); memo.focus();
+  }
+
+  /* 1. 시점별 대조 */
+  var tabs = document.getElementById("stage-tabs"), panel = document.getElementById("stage-panel");
+  var picked = {};
+  function showStage(i) {
+    tabs.querySelectorAll("button").forEach(function (b, j) { b.setAttribute("aria-selected", i === j ? "true" : "false"); });
+    panel.textContent = "";
+    var st = D.stages[i];
+    st.pairs.forEach(function (p, k) {
+      var key = i + "-" + k;
+      var card = el("article", { cls: "card pair" }, [
+        el("h3", { text: p.pair }),
+        el("dl", {}, [
+          el("dt", { text: "무엇을 맞추나" }), el("dd", {}, [withLinks(p.what)]),
+          el("dt", { text: "어디서 떼나" }), el("dd", {}, [withLinks(p.where)]),
+          el("dt", { text: "다르면" }), el("dd", {}, [withLinks(p.ifdiff)]),
+          el("dt", { text: "할 일" }), el("dd", {}, [withLinks(p.todo)])
+        ])
+      ]);
+      var row = el("div", { cls: "pair-actions" });
+      var tg = toggles("p" + key, function (v) { picked[key] = v; });
+      if (picked[key]) tg.querySelector('[data-v="' + picked[key] + '"]').setAttribute("aria-pressed", "true");
+      var add = el("button", { type: "button", cls: "ghost", text: "메모에 적기" });
+      add.addEventListener("click", function () {
+        addToMemo("[" + st.name + "] " + p.pair + " → " + (picked[key] || "확인 전") + " : ");
+      });
+      row.appendChild(tg); row.appendChild(add); card.appendChild(row);
+      panel.appendChild(card);
+    });
+  }
+  D.stages.forEach(function (s, i) {
+    var b = el("button", { type: "button", role: "tab", "aria-selected": "false", text: (i + 1) + ". " + s.name });
+    b.addEventListener("click", function () { showStage(i); });
+    tabs.appendChild(b);
+  });
+  showStage(0);
+  var lawBox = document.getElementById("laws");
+  D.laws.forEach(function (l) {
+    lawBox.appendChild(el("li", {}, [el("strong", { text: l.when }), " " + l.text + " "].concat(l.src.map(function (u) { return link(u, "출처"); }))));
+  });
+  var placeBox = document.getElementById("places");
+  D.places.forEach(function (p) { placeBox.appendChild(el("li", {}, [withLinks(p)])); });
+
+  /* 2. 사례 */
+  var sum = document.getElementById("case-summary");
+  D.summary.forEach(function (s) { sum.appendChild(el("li", { text: s })); });
+  var cl = document.getElementById("case-list");
+  D.cases.forEach(function (c) {
+    var d = el("details", { cls: "card case", id: "case-" + c.n }, [
+      el("summary", {}, [el("span", { cls: "num", text: String(c.n) }), " " + c.title]),
+      el("dl", {}, [
+        el("dt", { text: "수법" }), el("dd", { text: c.how || "" }),
+        el("dt", { text: "왜 서류가 맞았나" }), el("dd", { text: c.why || "" }),
+        el("dt", { text: "막을 방법" }), el("dd", { text: c.prevent || "" })
+      ].concat((c.notes || []).length ? [el("dt", { text: "더 보기" }), el("dd", { text: c.notes.join(" ") })] : [])),
+      el("p", { cls: "src" }, ["출처 "].concat(c.src.map(function (u, i) { return link(u, "[" + (i + 1) + "]"); })))
+    ]);
+    cl.appendChild(d);
+  });
+
+  /* 3. 연습 시나리오 */
+  var sl = document.getElementById("scenario-list");
+  D.scenarios.forEach(function (s) {
+    var marks = {};
+    var docs = el("div", { cls: "docs" }, s.docs.map(function (d) {
+      return el("table", { cls: "doc" }, [el("caption", { text: d.name }),
+        el("tbody", {}, d.rows.map(function (r) { return el("tr", {}, [el("th", { scope: "row", text: r[0] }), el("td", { text: r[1] })]); }))]);
+    }));
+    var checks = el("ol", { cls: "checks" }, s.checks.map(function (c, i) {
+      return el("li", {}, [el("span", { text: c.q }), toggles("s" + s.id + i, function (v) { marks[i] = v; })]);
+    }));
+    var result = el("div", { cls: "reveal", hidden: "" });
+    var btn = el("button", { type: "button", cls: "primary", text: "정답 보기" });
+    btn.addEventListener("click", function () {
+      var g = gradeScenario(s.checks, marks);
+      result.textContent = "";
+      result.appendChild(el("p", { cls: "score", text: s.checks.length + "개 중 " + g.right + "개 맞혔어요." }));
+      result.appendChild(el("ol", {}, s.checks.map(function (c, i) {
+        return el("li", { cls: marks[i] === c.a ? "ok" : "no" }, [c.q + " → 정답: " + c.a + (marks[i] ? " (내 답: " + marks[i] + ")" : "")]);
+      })));
+      result.appendChild(el("p", { text: s.reveal }));
+      result.appendChild(el("p", {}, ["실제 사례: ", el("a", { href: "#case-" + s.case, text: "사례 " + s.case })]));
+      result.hidden = false;
+    });
+    sl.appendChild(el("article", { cls: "card scenario" }, [
+      el("h3", { text: s.title }),
+      el("p", { cls: "meta" }, [el("span", { cls: "chip", text: s.stage }), s.allMatch ? el("span", { cls: "chip warn", text: "서류는 다 맞는 유형" }) : null]),
+      el("p", { text: s.story }), docs, el("h4", { text: "맞춰 보기" }), checks, btn, result
+    ]));
+  });
+  window.addEventListener("hashchange", function () {
+    var t = document.querySelector(location.hash); if (t && t.tagName === "DETAILS") t.open = true;
+  });
+
+  /* 4. 메모장 */
+  var warn = document.getElementById("memo-warn"), warnText = document.getElementById("memo-warn-text");
+  memo.addEventListener("input", function () {
+    dirty = dirty || memo.value.length > 0;
+    var hits = findSecrets(memo.value);
+    warn.hidden = hits.length === 0;
+    if (hits.length) {
+      var kinds = hits.map(function (h) { return h.kind; }).filter(function (k, i, a) { return a.indexOf(k) === i; });
+      warnText.textContent = kinds.join("·") + "처럼 보이는 숫자가 " + hits.length + "개 있어요. 여기엔 안 적는 게 안전해요.";
+    }
+  });
+  document.getElementById("memo-mask").addEventListener("click", function () {
+    memo.value = maskSecrets(memo.value); memo.dispatchEvent(new Event("input"));
+  });
+  document.getElementById("memo-save").addEventListener("click", function () {
+    var blob = new Blob([memo.value], { type: "text/plain;charset=utf-8" });
+    var a = el("a", { href: URL.createObjectURL(blob), download: "전세대조_메모.txt" });
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+  document.getElementById("memo-print").addEventListener("click", function () {
+    document.getElementById("print-memo").textContent = memo.value || "(메모 없음)";
+    document.body.classList.add("print-memo"); window.print(); document.body.classList.remove("print-memo");
+  });
+  document.getElementById("memo-clear").addEventListener("click", function () {
+    memo.value = ""; memo.dispatchEvent(new Event("input")); dirty = false;
+  });
+  window.addEventListener("beforeunload", function (e) {
+    if (dirty || memo.value) { e.preventDefault(); e.returnValue = ""; }
+  });
+
+  /* 5. 출처 */
+  var sb = document.getElementById("source-list");
+  D.sources.forEach(function (s) { sb.appendChild(el("li", {}, [link(s.url), el("span", { cls: "used", text: " · " + s.used.join(", ") })])); });
+})();
