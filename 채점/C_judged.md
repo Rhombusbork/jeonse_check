@@ -196,3 +196,17 @@ Weighted 8.8 → 0.4·9+0.3·9+0.2·9+0.1·8 = 8.9.
 1. Content: ask user about expert review (B6 3a) — the one lever left for Content 9 (stop rule needs C each ≥ 9).
 2. Content (no user needed): check each case summary against its source once more; add 시행일/date lines where missing.
 3. Creativity: practice questions (before reveal) — highlight the doc-table rows each question compares on focus.
+
+## R24
+| Axis | before | after | Why |
+|---|---|---|---|
+| Design | 9 | 9 | Unchanged (text only) |
+| Usability | 9 | 9 | Unchanged; keyboard 180/180 |
+| Creativity | 9 | 9 | — |
+| Content | 8 | 8.5 | All 5 ⚠️ case claims checked against their own links: 2016나38732, 2020도4462, 24명 송치 confirmed with dates; 2019노1570 and 2020노312 not in any source → removed; case 8 source was a different story → swapped to lawtalk 48238 (2019도16453 confirmed); HUG appraisal line re-sourced to fnnews 2023-02-01. No unsourced claim left. Not 9: no expert review (B6 3a) |
+Weighted 8.9 → 0.4·9+0.3·9+0.2·9+0.1·8.5 = 8.95.
+
+## Next 3 (in order)
+1. Content: ask user about expert review (B6 3a) — only lever left for Content 9 (stop rule needs each ≥ 9).
+2. Content: recheck cases 10–14 numbers against their links the same way.
+3. Creativity: practice questions (before reveal) — highlight the doc-table rows each question compares on focus.
