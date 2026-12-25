@@ -182,3 +182,17 @@ Weighted 8.7 → 0.4·9+0.3·9+0.2·8.5+0.1·8 = 8.8.
 1. Creativity: 수법 cases — show which paper pair "looked right" with the same = mark, so the twist reads as a picture. (Creativity)
 2. Creativity: practice questions themselves (before reveal) — highlight the rows each question compares in the doc tables on focus/hover. (Creativity)
 3. Content: ask user about expert review (B6 3a) — the one lever left for Content 9. (Content)
+
+## R23
+| Axis | before | after | Why |
+|---|---|---|---|
+| Design | 9 | 9 | Same tokens and shapes; dashed slip uses --no border (UI contrast ok); no horizontal scroll 320/360/1280 (R23_후_360.png, R23_후_1280_dark.png) |
+| Usability | 9 | 9 | Case text unchanged; picture aria-hidden; keyboard 179/179, axe 0 |
+| Creativity | 8.5 | 9 | 수법 cases now in the same paper picture: the papers that "looked right" side by side with band "서류끼리는 맞음" and =, and what sank the deposit as a dashed red slip outside the papers ("안 보인 것: …"). The one idea now runs through pair cards, practice answers and cases |
+| Content | 8 | 8 | — |
+Weighted 8.8 → 0.4·9+0.3·9+0.2·9+0.1·8 = 8.9.
+
+## Next 3 (in order)
+1. Content: ask user about expert review (B6 3a) — the one lever left for Content 9 (stop rule needs C each ≥ 9).
+2. Content (no user needed): check each case summary against its source once more; add 시행일/date lines where missing.
+3. Creativity: practice questions (before reveal) — highlight the doc-table rows each question compares on focus.

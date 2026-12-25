@@ -193,6 +193,13 @@ if (typeof document !== "undefined") (function () {
   function listOrText(t) { var items = splitList(t); return items.length > 1 ? el("ul", { cls: "steps" }, items.map(function (x) { return el("li", { text: x }); })) : document.createTextNode(t); }
 
   /* 2. 사례 */
+  function paperPic(sides, band, v, gap) { /* shared paper picture: 2–3 papers side by side, one band across, = or ≠ (R20 CSS); gap = dashed slip for what no paper showed (R23) */
+    if (sides.length < 2 || sides.length > 3) return null;
+    var d = " duo duo" + sides.length, tags = el("div", { cls: "pic-h" + d }), sh = el("div", { cls: "sheets" + d });
+    sides.forEach(function (x, j) { if (j) tags.appendChild(el("span", { cls: "vs", text: " ↔ " })); tags.appendChild(el("span", { cls: "paper", text: x.replace(/\s*\(.*\)$/, "") })); sh.appendChild(el("span", { cls: "sb c" + (2 * j + 1) })); });
+    sh.appendChild(el("span", { cls: "band", text: band }));
+    return el("div", { cls: "pic", "data-v": v, "aria-hidden": "true" }, [tags, sh].concat(gap ? [el("p", { cls: "gap", text: "안 보인 것: " + gap })] : []));
+  }
   var sum = document.getElementById("case-summary");
   D.summary.forEach(function (s) { sum.appendChild(el("li", { text: s })); });
   var cl = document.getElementById("case-list");
@@ -201,7 +208,7 @@ if (typeof document !== "undefined") (function () {
       el("summary", {}, [el("span", { cls: "num", text: String(c.n) }), " " + c.title + " ", el("span", { cls: "kind", text: c.kind || "" })]), /* C: 수법 tag as a small slip of paper */
       el("dl", {}, [
         el("dt", { text: "수법" }), el("dd", { text: c.how || "" }),
-        el("dt", { text: "왜 서류가 맞았나" }), el("dd", { text: c.why || "" }),
+        el("dt", { text: "왜 서류가 맞았나" }), el("dd", {}, [c.why || "", c.looked ? paperPic(c.looked.split(" ↔ "), "서류끼리는 맞음", "맞음", c.gap) : null]), /* C R23: the twist as a picture — papers agree (=), the risk sits outside them (dashed slip) */
         el("dt", { text: "막을 방법" }), el("dd", {}, [listOrText(c.prevent || "")])
       ].concat((c.notes || []).length ? [el("dt", { text: "더 보기" }), el("dd", { text: c.notes.join(" ") })] : [])),
       el("p", { cls: "src" }, ["출처: "].concat(hostLinks(c.src)))
@@ -249,12 +256,8 @@ if (typeof document !== "undefined") (function () {
   function caseTitle(n) { var c = D.cases.filter(function (x) { return x.n === n; })[0]; return c ? c.title : ""; }
 
   function answerPic(c) { /* C R22 creativity: the answer drawn in the same paper picture as the pair cards (band across the papers; 다름 → band breaks, ≠). Eyes only; words are in the li */
-    var m = /^([^:↔]+):\s*(.+)$/.exec(c.q), sides = (m ? m[2] : c.q).split(" ↔ ");
-    if (sides.length < 2 || sides.length > 3) return null;
-    var n = sides.length, d = " duo duo" + n, tags = el("div", { cls: "pic-h" + d }), sh = el("div", { cls: "sheets" + d });
-    sides.forEach(function (x, j) { if (j) tags.appendChild(el("span", { cls: "vs", text: " ↔ " })); tags.appendChild(el("span", { cls: "paper", text: x.replace(/\s*\(.*\)$/, "") })); sh.appendChild(el("span", { cls: "sb c" + (2 * j + 1) })); });
-    sh.appendChild(el("span", { cls: "band", text: (m ? m[1] + " · " : "") + "정답 " + c.a }));
-    return el("div", { cls: "pic", "data-v": c.a, "aria-hidden": "true" }, [tags, sh]);
+    var m = /^([^:↔]+):\s*(.+)$/.exec(c.q);
+    return paperPic((m ? m[2] : c.q).split(" ↔ "), (m ? m[1] + " · " : "") + "정답 " + c.a, c.a);
   }
 
   /* 3. 연습 시나리오 */
