@@ -10,7 +10,7 @@ pass · Privacy state always visible · header notice "아무것도 저장하거
 ## 2 Match with the real world
 pass · Plain Korean, 해요체, user's terms (맞음/다름/모름, 잔금, 입주)
 pass · Logical order = real timeline · stages 계약 전→계약→잔금→입주→계약 중
-fail · Registry jargon (갑구/을구, 처리현황) not explained in words · sev 1 → next: one-line glossary in "서류 떼는 곳" from 인터넷등기소 guide (sourced, no new claims)
+pass (fixed R3, sev 1) · Registry jargon explained · "서류 떼는 곳" first line: 표제부·갑구·을구 per 부동산등기법 제15조② (verified on law.go.kr 2026-12-25), 처리현황 = 접수됐지만 안 찍힌 사건
 pass · Natural mapping · pairs written "A ↔ B", same as laying two papers side by side
 ## 3 User control and freedom
 pass (fixed, sev 2) · Undo for mask · "되돌리기" appears after 가리기; hides once user types (browser-tested)
@@ -44,4 +44,4 @@ pass · Help in context: "어디서 떼나" per pair, "서류 떼는 곳" list w
 pass · Where to ask: 대한법률구조공단 132, 전세피해지원센터 in footer
 pass · Steps are concrete: "할 일" per pair
 
-Score: 30 pass / 1 fail / 1 n/a = 96.8%. Next: fix H2 glossary (sourced) → then B3 Shneiderman (lowest unscored).
+Score: 31 pass / 0 fail / 1 n/a = 100% (R3). Next: B3 Shneiderman.
