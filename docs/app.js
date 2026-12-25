@@ -43,7 +43,20 @@ function gradeScenario(checks, marks) { /* marks: {index: "맞음"|"다름"|"모
   return { right: right, total: checks.length };
 }
 
-if (typeof module !== "undefined") module.exports = { findSecrets: findSecrets, maskSecrets: maskSecrets, gradeScenario: gradeScenario };
+function splitList(text) { /* "a, b(c, d), e" → ["a", "b(c, d)", "e"]: commas outside brackets/quotes only (NN/g plain language: lists for complex content) */
+  var out = [], cur = "", depth = 0, q = false;
+  for (var i = 0; i < text.length; i++) {
+    var ch = text[i];
+    if (ch === "(") depth++; else if (ch === ")") depth = Math.max(0, depth - 1);
+    else if (ch === "\u201c") q = true; else if (ch === "\u201d") q = false;
+    if (ch === "," && depth === 0 && !q && text[i + 1] === " ") { out.push(cur.trim()); cur = ""; i++; continue; }
+    cur += ch;
+  }
+  out.push(cur.trim().replace(/\.$/, ""));
+  return out.filter(Boolean);
+}
+
+if (typeof module !== "undefined") module.exports = { findSecrets: findSecrets, maskSecrets: maskSecrets, gradeScenario: gradeScenario, splitList: splitList };
 
 /* ---------- page ---------- */
 if (typeof document !== "undefined") (function () {
@@ -133,6 +146,11 @@ if (typeof document !== "undefined") (function () {
       row.appendChild(tg); row.appendChild(add); row.appendChild(done); card.appendChild(row);
       panel.appendChild(card);
     });
+    if (i + 1 < D.stages.length) { /* NN/g tabs: later tabs are as critical as the first, so lead on to the next one */
+      var next = el("button", { type: "button", cls: "next", text: "다음 시점: " + (i + 2) + ". " + D.stages[i + 1].name + " →" });
+      next.addEventListener("click", function () { showStage(i + 1, true); tabs.children[i + 1].focus(); });
+      panel.appendChild(next);
+    }
   }
   D.stages.forEach(function (s, i) {
     var b = el("button", { type: "button", role: "tab", id: "stage-tab-" + i, "aria-controls": "stage-panel", "aria-selected": "false", text: (i + 1) + ". " + s.name });
@@ -154,6 +172,8 @@ if (typeof document !== "undefined") (function () {
   var placeBox = document.getElementById("places");
   D.places.forEach(function (p) { placeBox.appendChild(el("li", {}, [withLinks(p)])); });
 
+  function listOrText(t) { var items = splitList(t); return items.length > 1 ? el("ul", { cls: "steps" }, items.map(function (x) { return el("li", { text: x }); })) : document.createTextNode(t); }
+
   /* 2. 사례 */
   var sum = document.getElementById("case-summary");
   D.summary.forEach(function (s) { sum.appendChild(el("li", { text: s })); });
@@ -164,12 +184,34 @@ if (typeof document !== "undefined") (function () {
       el("dl", {}, [
         el("dt", { text: "수법" }), el("dd", { text: c.how || "" }),
         el("dt", { text: "왜 서류가 맞았나" }), el("dd", { text: c.why || "" }),
-        el("dt", { text: "막을 방법" }), el("dd", { text: c.prevent || "" })
+        el("dt", { text: "막을 방법" }), el("dd", {}, [listOrText(c.prevent || "")])
       ].concat((c.notes || []).length ? [el("dt", { text: "더 보기" }), el("dd", { text: c.notes.join(" ") })] : [])),
       el("p", { cls: "src" }, ["출처: "].concat(hostLinks(c.src)))
     ]);
     cl.appendChild(d);
   });
+
+  var allBtn = el("button", { type: "button", cls: "ghost", "aria-controls": "case-list", text: "사례 모두 펼치기" }); /* NN/g accordions: Expand All */
+  function caseBoxes() { return [].slice.call(cl.querySelectorAll("details")); }
+  function syncAll() { allBtn.textContent = caseBoxes().every(function (d) { return d.open; }) ? "사례 모두 접기" : "사례 모두 펼치기"; }
+  allBtn.addEventListener("click", function () { var open = allBtn.textContent === "사례 모두 펼치기"; caseBoxes().forEach(function (d) { d.open = open; }); syncAll(); });
+  cl.addEventListener("toggle", syncAll, true);
+  cl.parentNode.insertBefore(el("p", { cls: "all" }, [allBtn]), cl);
+
+  /* print: open every accordion and print every stage, then put things back (NN/g: expand at print) */
+  var wasOpen = [], printStages = el("div", { cls: "print-only", id: "print-stages" });
+  document.getElementById("stage-panel").after(printStages);
+  window.addEventListener("beforeprint", function () {
+    if (!wasOpen.length) wasOpen = [].slice.call(document.querySelectorAll("details")).map(function (d) { var o = d.open; d.open = true; return [d, o]; }); /* fires twice in some browsers */
+    printStages.textContent = "";
+    D.stages.forEach(function (st, i) {
+      printStages.appendChild(el("h3", { text: (i + 1) + ". " + st.name }));
+      printStages.appendChild(el("ul", {}, st.pairs.map(function (p, k) {
+        return el("li", {}, [el("strong", { text: p.pair + (picked[i + "-" + k] ? " [" + picked[i + "-" + k] + "]" : "") }), " — " + p.what + " / " + p.where + " / 다르면: " + p.ifdiff + " / 할 일: " + p.todo]);
+      })));
+    });
+  });
+  window.addEventListener("afterprint", function () { wasOpen.forEach(function (x) { x[0].open = x[1]; }); wasOpen = []; });
 
   function caseTitle(n) { var c = D.cases.filter(function (x) { return x.n === n; })[0]; return c ? c.title : ""; }
 

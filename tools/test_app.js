@@ -14,3 +14,6 @@ t("이미 가린 것은 다시 안 잡음", () => assert.strictEqual(findSecrets
 t("가린 뒤 다시 경고 없음", () => assert.strictEqual(findSecrets(maskSecrets("900101-1234567 010-1234-5678 123-45-6789012")).length, 0));
 t("13자리는 주민번호로 더 안전하게", () => assert.strictEqual(findSecrets("9001012234567")[0].kind, "주민등록번호"));
 t("채점", () => assert.deepStrictEqual(gradeScenario([{ a: "맞음" }, { a: "다름" }], { 0: "맞음", 1: "모름" }), { right: 1, total: 2 }));
+const { splitList } = require("../docs/app.js");
+t("목록 나누기: 괄호·따옴표 안 쉼표는 그대로", () => assert.deepStrictEqual(splitList("가(나, 다), 특약 “라, 마”, 바."), ["가(나, 다)", "특약 “라, 마”", "바"]));
+t("목록 나누기: 쉼표 없으면 한 덩어리", () => assert.deepStrictEqual(splitList("보증보험."), ["보증보험"]));

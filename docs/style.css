@@ -44,6 +44,7 @@ p, li, dd, h1, h2, h3 { text-wrap: pretty; }
 .num, .score { font-variant-numeric: tabular-nums; }
 button { font: inherit; border: 1px solid var(--edge); background: var(--card); color: var(--fg); border-radius: 8px; padding: 6px 12px; cursor: pointer; min-height: 40px; }
 button:focus-visible, a:focus-visible, summary:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.tabs button[aria-selected="true"] { font-weight: 700; } /* NN/g tabs: 2+ selection cues (fill + bold) */
 .tabs button[aria-selected="true"], button.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
 button.ghost { background: transparent; }
 .cards { display: grid; gap: 12px; }
@@ -96,8 +97,13 @@ textarea { width: 100%; font: inherit; color: var(--fg); background: var(--card)
   a { color: #000; }
   button, .tabs, .toc, .skip, .pair-actions, .progress, .undo { display: none !important; }
   .card { break-inside: avoid; border-color: #999; }
+  #stage-panel, .all { display: none !important; }
+  body:not(.print-memo) #print-stages { display: block; }
   body.print-memo > *:not(.print-only) { display: none !important; }
   body.print-memo .print-only { display: block; white-space: pre-wrap; font: 11pt/1.6 system-ui, sans-serif; }
 }
 .sources .kind { display: inline-block; font-size: var(--small); background: var(--chip); border-radius: 6px; padding: 0 6px; } /* source type (Stanford #1/#3) */
 .foot p + p { margin-top: 4px; }
+.next { margin-top: 4px; justify-self: start; }
+.all { margin: 8px 0; }
+ul.steps { margin: 2px 0 0; padding-left: 1.2em; }
