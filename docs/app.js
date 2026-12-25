@@ -248,6 +248,15 @@ if (typeof document !== "undefined") (function () {
 
   function caseTitle(n) { var c = D.cases.filter(function (x) { return x.n === n; })[0]; return c ? c.title : ""; }
 
+  function answerPic(c) { /* C R22 creativity: the answer drawn in the same paper picture as the pair cards (band across the papers; 다름 → band breaks, ≠). Eyes only; words are in the li */
+    var m = /^([^:↔]+):\s*(.+)$/.exec(c.q), sides = (m ? m[2] : c.q).split(" ↔ ");
+    if (sides.length < 2 || sides.length > 3) return null;
+    var n = sides.length, d = " duo duo" + n, tags = el("div", { cls: "pic-h" + d }), sh = el("div", { cls: "sheets" + d });
+    sides.forEach(function (x, j) { if (j) tags.appendChild(el("span", { cls: "vs", text: " ↔ " })); tags.appendChild(el("span", { cls: "paper", text: x.replace(/\s*\(.*\)$/, "") })); sh.appendChild(el("span", { cls: "sb c" + (2 * j + 1) })); });
+    sh.appendChild(el("span", { cls: "band", text: (m ? m[1] + " · " : "") + "정답 " + c.a }));
+    return el("div", { cls: "pic", "data-v": c.a, "aria-hidden": "true" }, [tags, sh]);
+  }
+
   /* 3. 연습 시나리오 */
   var sl = document.getElementById("scenario-list");
   D.scenarios.forEach(function (s) {
@@ -268,7 +277,7 @@ if (typeof document !== "undefined") (function () {
       result.appendChild(el("p", { cls: "score", text: s.checks.length + "개 중 " + g.right + "개 맞혔어요." }));
       result.appendChild(el("ol", {}, s.checks.map(function (c, i) {
         var ok = marks[i] === c.a; /* right/wrong said in words, not only by colour (WCAG 1.4.1) */
-        return el("li", { cls: ok ? "ok" : "no" }, [el("strong", { text: ok ? "맞혔어요" : marks[i] ? "틀렸어요" : "고르지 않았어요" }), " · " + c.q + " → 정답: " + c.a + (marks[i] ? " (내 답: " + marks[i] + ")" : "")]);
+        return el("li", { cls: ok ? "ok" : "no" }, [el("strong", { text: ok ? "맞혔어요" : marks[i] ? "틀렸어요" : "고르지 않았어요" }), " · " + c.q + " → 정답: " + c.a + (marks[i] ? " (내 답: " + marks[i] + ")" : ""), answerPic(c)]);
       })));
       result.appendChild(el("p", { text: s.reveal }));
       result.appendChild(el("p", {}, ["실제 사례: ", el("a", { href: "#case-" + s.case, text: "사례 " + s.case + ". " + caseTitle(s.case) })]));

@@ -168,3 +168,17 @@ Weighted 8.5 → 0.4·9+0.3·9+0.2·8+0.1·8 = 8.7.
 1. Creativity: practice scenario answers drawn on the same paper picture (band per question, break on 다름). (Creativity)
 2. Creativity: 수법 cases — show which paper pair "looked right" with the same = mark, so the twist reads as a picture. (Creativity)
 3. Content: ask user about expert review (B6 3a) — the one lever left for Content 9. (Content)
+
+## R22
+| Axis | before | after | Why |
+|---|---|---|---|
+| Design | 9 | 9 | Same tokens and shapes, smaller (10px paper bottoms, max 30rem); no horizontal scroll at 320/360/1280 (R22_후_360.png, R22_후_1280_dark.png) |
+| Usability | 9 | 9 | Words unchanged (맞혔어요/틀렸어요 + 정답 + 내 답 in the li); picture aria-hidden; keyboard 179/179 |
+| Creativity | 8 | 8.5 | Practice answers are now drawn in the same paper picture as the pair cards: the papers named in each question side by side, one band with the field + 정답, 다름 → band breaks with ≠, 맞음 → =. The practice section no longer falls back to a plain text list — the one idea now runs through stages and practice |
+| Content | 8 | 8 | — |
+Weighted 8.7 → 0.4·9+0.3·9+0.2·8.5+0.1·8 = 8.8.
+
+## Next 3 (in order)
+1. Creativity: 수법 cases — show which paper pair "looked right" with the same = mark, so the twist reads as a picture. (Creativity)
+2. Creativity: practice questions themselves (before reveal) — highlight the rows each question compares in the doc tables on focus/hover. (Creativity)
+3. Content: ask user about expert review (B6 3a) — the one lever left for Content 9. (Content)

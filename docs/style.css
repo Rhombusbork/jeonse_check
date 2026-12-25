@@ -182,10 +182,15 @@ ul.steps { margin: 2px 0 0; padding-left: 1.2em; }
 .band { grid-column: 1 / -1; grid-row: 2; position: relative; margin: 0 4px; padding: 4px 8px; background: var(--mark); color: var(--fg); font-size: var(--small); font-weight: 700; text-align: center; border-radius: 2px; }
 @media print { .band { background: none; border: 1px solid #000; } }
 /* C R20 creativity: the verdict is drawn on the same picture — 다름: the band breaks at the paper edge and the pieces don't line up (≠ in the gap); 맞음: = in the gap. Eyes only; the pressed button says it in words */
-.card.pair[data-v] .band::after { position: absolute; left: 50%; top: -15px; transform: translateX(-50%); padding: 0 4px; background: var(--card); border-radius: 50%; font-size: 1rem; line-height: 1.1; font-weight: 800; }
-.card.pair .duo3 .band::after { left: calc(33.3% - 1px); }
-.card.pair[data-v="맞음"] .band::after { content: "=" / ""; color: var(--ok); }
-.card.pair[data-v="다름"] .band::after { content: "≠" / ""; color: var(--no); }
-.card.pair[data-v="다름"] .duo2 .band { background: linear-gradient(var(--mark), var(--mark)) 0 0 / calc(50% - 10px) 100% no-repeat, linear-gradient(var(--mark), var(--mark)) 100% 7px / calc(50% - 10px) 100% no-repeat; }
-.card.pair[data-v="다름"] .duo3 .band { background: linear-gradient(var(--mark), var(--mark)) 0 0 / calc(33.3% - 8px) 100% no-repeat, linear-gradient(var(--mark), var(--mark)) 50% 7px / calc(33.3% - 12px) 100% no-repeat, linear-gradient(var(--mark), var(--mark)) 100% 0 / calc(33.3% - 8px) 100% no-repeat; }
-@media print { .card.pair[data-v] .band::after { background: #fff; } }
+.card.pair[data-v] .band::after, .pic[data-v] .band::after { position: absolute; left: 50%; top: -15px; transform: translateX(-50%); padding: 0 4px; background: var(--card); border-radius: 50%; font-size: 1rem; line-height: 1.1; font-weight: 800; }
+.card.pair .duo3 .band::after, .pic .duo3 .band::after { left: calc(33.3% - 1px); }
+.card.pair[data-v="맞음"] .band::after, .pic[data-v="맞음"] .band::after { content: "=" / ""; color: var(--ok); }
+.card.pair[data-v="다름"] .band::after, .pic[data-v="다름"] .band::after { content: "≠" / ""; color: var(--no); }
+.card.pair[data-v="다름"] .duo2 .band, .pic[data-v="다름"] .duo2 .band { background: linear-gradient(var(--mark), var(--mark)) 0 0 / calc(50% - 10px) 100% no-repeat, linear-gradient(var(--mark), var(--mark)) 100% 7px / calc(50% - 10px) 100% no-repeat; }
+.card.pair[data-v="다름"] .duo3 .band, .pic[data-v="다름"] .duo3 .band { background: linear-gradient(var(--mark), var(--mark)) 0 0 / calc(33.3% - 8px) 100% no-repeat, linear-gradient(var(--mark), var(--mark)) 50% 7px / calc(33.3% - 12px) 100% no-repeat, linear-gradient(var(--mark), var(--mark)) 100% 0 / calc(33.3% - 8px) 100% no-repeat; }
+@media print { .card.pair[data-v] .band::after, .pic[data-v] .band::after { background: #fff; } }
+/* C R22 creativity: practice answers in the same paper picture (smaller, under each answer line) */
+.pic { max-width: 30rem; margin: 8px 0 12px; color: var(--fg); font-size: var(--small); }
+.pic-h .paper { border-bottom: 0; border-radius: 4px 4px 0 0; padding: 2px 12px 2px 6px; overflow-wrap: anywhere; }
+.pic-h .vs { align-self: end; text-align: center; }
+.pic .sheets { grid-template-rows: 10px auto 10px; margin-bottom: 0; }
