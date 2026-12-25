@@ -70,9 +70,10 @@ if (typeof document !== "undefined") (function () {
     return e;
   }
   function pairTitle(t) { /* "A ↔ B" → two paper tags joined by a connector; text order unchanged for screen readers */
-    var sides = t.split(" ↔ ");
-    if (sides.length !== 2) return [t];
-    return [el("span", { cls: "paper", text: sides[0] }), el("span", { cls: "vs", text: " ↔ " }), el("span", { cls: "paper", text: sides[1] })];
+    var sides = t.split(" ↔ "), out = [];
+    if (sides.length < 2) return [t];
+    sides.forEach(function (x, j) { if (j) out.push(el("span", { cls: "vs", text: " ↔ " })); out.push(el("span", { cls: "paper", text: x })); }); /* 3-way pairs too */
+    return out;
   }
   function ext(u, text) { /* new window said in words for screen readers, ↗ for eyes (KRDS link: 새 창 열림) */
     return el("a", { href: u, target: "_blank", rel: "noopener noreferrer", translate: "no" }, [text, el("span", { cls: "sr", text: " (새 창)" })]);
@@ -126,6 +127,7 @@ if (typeof document !== "undefined") (function () {
     function count() {
       var n = st.pairs.filter(function (_, k) { return picked[i + "-" + k]; }).length;
       prog.textContent = st.pairs.length + "쌍 중 " + n + "쌍 확인했어요." + (n === st.pairs.length ? " 이 시점은 다 봤어요." : "");
+      tabs.children[i].classList.toggle("done", n === st.pairs.length); /* stepper: finished stage gets a check */
     }
     count(); panel.appendChild(prog);
     st.pairs.forEach(function (p, k) {
@@ -140,8 +142,8 @@ if (typeof document !== "undefined") (function () {
         ])
       ]);
       var row = el("div", { cls: "pair-actions" });
-      var tg = toggles("pair-" + key, function (v) { if (v) picked[key] = v; else delete picked[key]; count(); });
-      if (picked[key]) tg.querySelector('[data-v="' + picked[key] + '"]').setAttribute("aria-pressed", "true");
+      var tg = toggles("pair-" + key, function (v) { if (v) { picked[key] = v; card.setAttribute("data-v", v); } else { delete picked[key]; card.removeAttribute("data-v"); } count(); });
+      if (picked[key]) { tg.querySelector('[data-v="' + picked[key] + '"]').setAttribute("aria-pressed", "true"); card.setAttribute("data-v", picked[key]); } /* C: picked verdict colours the card edge, so a scan shows status */
       var add = el("button", { type: "button", cls: "ghost", text: "메모에 적기", "aria-describedby": "pair-" + key });
       var done = el("span", { cls: "added", "aria-live": "polite" });
       add.addEventListener("click", function () {

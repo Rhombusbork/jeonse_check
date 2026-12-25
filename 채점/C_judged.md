@@ -15,7 +15,16 @@ Design 6 (polished photo banners, but generic portal look, crowded) · Usability
 | Content | 8 | 8 | Sourced, plain Korean, real cases | Same + expert review (user question) |
 Weighted: before 0.4·6+0.3·8+0.2·4+0.1·8 = 6.4 → after 6.8. Above reference by 1.2: reason = task-first, no carousel/popup, sourced content (design axis itself is not higher).
 
+## R11
+| Axis | before | after | Why |
+|---|---|---|---|
+| Design | 6.5 | 7 | Verdict colours the card edge (green/red/grey); all 3-way titles now papers too → consistent system, status visible at a glance |
+| Usability | 8 | 8.5 | Stage tabs ≥600px = equal 5-step time line with connecting line; finished stage gets ✓ |
+| Creativity | 5 | 5 | No new idea, only consistency |
+| Content | 8 | 8 | — |
+Weighted 6.8 → 7.15 (7.2). Screens R11_전/후_*.png.
+
 ## Next 3 (in order)
-1. Stage tabs → time stepper (계약 전 → … → 만기) with connecting line ≥600px; mobile keeps wrapped buttons. (Usability + Design)
-2. Picked verdict shows on the card (맞음 = green left edge + "맞음" word, 다름 = red edge + "다름") so a scan of the page shows status. (Design + Usability)
-3. Case cards: one visual tag per 수법 type, consistent with paper motif. (Creativity)
+1. Case cards: one visual tag per 수법 type, matching the paper motif. (Creativity)
+2. Wide screens: sticky mini-TOC so the 5 sections stay reachable. (Usability)
+3. Memo looks like a checklist sheet (paper motif carried through). (Creativity + Design)

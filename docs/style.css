@@ -117,3 +117,16 @@ ul.steps { margin: 2px 0 0; padding-left: 1.2em; }
   #stage-panel { grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); align-items: start; }
   #stage-panel > .progress, #stage-panel > .next { grid-column: 1 / -1; }
 }
+/* C design/usability: stage tabs read as a time line (계약 전 → 만기) on wider screens; phones keep wrapped buttons */
+@media screen and (min-width: 600px) {
+  .tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 8px; position: relative; }
+  .tabs::before { content: ""; position: absolute; left: 4%; right: 4%; top: 50%; border-top: 2px solid var(--edge); }
+  .tabs button { position: relative; padding: 6px 8px; }
+}
+.tabs button.done::after { content: " ✓" / ""; color: var(--ok); font-weight: 700; }
+.tabs button.done[aria-selected="true"]::after { color: inherit; }
+.card.pair { border-left: 6px solid var(--line); }
+.card.pair[data-v="맞음"] { border-left-color: var(--ok); }
+.card.pair[data-v="다름"] { border-left-color: var(--no); }
+.card.pair[data-v="모름"] { border-left-color: var(--muted); }
+@media print { .card.pair { border-left-width: 1px; } }
