@@ -210,3 +210,17 @@ Weighted 8.9 → 0.4·9+0.3·9+0.2·9+0.1·8.5 = 8.95.
 1. Content: ask user about expert review (B6 3a) — only lever left for Content 9 (stop rule needs each ≥ 9).
 2. Content: recheck cases 10–14 numbers against their links the same way.
 3. Creativity: practice questions (before reveal) — highlight the doc-table rows each question compares on focus.
+
+## R25
+| Axis | before | after | Why |
+|---|---|---|---|
+| Design | 9 | 9 | Unchanged (text only) |
+| Usability | 9 | 9 | Unchanged; keyboard 183/183 |
+| Creativity | 9 | 9 | — |
+| Content | 8.5 | 8.5 | Cases 10–14 checked against own links: 13 period wrong (2019~2025-08 → 2019~2023-08, 359억, pressian 2023-10-04 added); 14 수법 did not match source → rewritten to source (2020노312 loan fraud + newsis 2026-07-26); 11 figures sourced (newsis 2024-06-17); 12 unsourced service name dropped; 10 SBS figures added. R24 "no unsourced claim left" was generous; now true for all 14. Not 9: no expert review |
+Weighted 0.4·9+0.3·9+0.2·9+0.1·8.5 = 8.95.
+
+## Next 3 (in order)
+1. Content: ask user about expert review (B6 3a) — only lever left for Content 9.
+2. Content: recheck the 7 law entries (시행일, article text) against law.go.kr once more.
+3. Creativity: practice questions (before reveal) — highlight the doc-table rows each question compares on focus.
