@@ -17,3 +17,4 @@ date	category	pass	fail	na	score	note
 2026-12-26	C judged	-	-	-	7.4/10	R13: rail TOC >=1240px fixed in left margin, current section marked (aria-current) -> D7 U9 Cr5.5 Co8 = 7.4
 2026-12-26	C judged	-	-	-	7.5/10	R14: memo as ruled checklist sheet (folded corner, head line, margin rule) -> D7 U9 Cr6 Co8 = 7.5
 2026-12-26	C judged	-	-	-	7.8/10	R15: 5-stage time line hero on first screen (links open stage, done check); fixed R14 .chip .sheet CSS bug -> D7.5 U9 Cr6.5 Co8 = 7.8
+2026-12-26	C judged	-	-	-	8.0/10	R16: phone 수법 filter row one swipeable line (186->56px), h1 2rem/800 + muted lead (title:h2 1.28->1.6) -> D8 U9 Cr6.5 Co8 = 8.0

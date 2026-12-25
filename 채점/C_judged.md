@@ -84,3 +84,17 @@ Weighted 7.5 → 0.4·7.5+0.3·9+0.2·6.5+0.1·8 = 7.8. Screens R15_전/후_360.
 1. Mobile: fold the 수법 filter row into one scrollable line. (Design)
 2. Type scale: h1/h2 contrast on 1280 feels flat — larger h1, tighter lead. (Design)
 3. Desktop: hero time line and stage tabs repeat each other at 1280 — make the tabs lighter or merge. (Design)
+
+## R16
+| Axis | before | after | Why |
+|---|---|---|---|
+| Design | 7.5 | 8 | Phone: 수법 filter row folded from 4 wrapped rows (186px) into one swipeable line (56px), last chip cut at the edge shows more; case cards start right under it (R16_전/후_360_사례.png). Type scale: h1 1.6→2rem, weight 800, lead muted, so title:h2 = 1.6:1 instead of 1.28:1 (R16_후_360.png, R16_후_1280.png). Still 4 sizes |
+| Usability | 9 | 9 | Filter row swipes; focus ring kept inside the scroll box (6px pad); keyboard 179/179 |
+| Creativity | 6.5 | 6.5 | — |
+| Content | 8 | 8 | — |
+Weighted 7.8 → 0.4·8+0.3·9+0.2·6.5+0.1·8 = 8.0.
+
+## Next 3 (in order)
+1. Desktop: hero time line and stage tabs repeat each other at 1280 — make the tabs lighter or merge. (Design)
+2. Creativity: one more purpose-specific idea (e.g. pair cards show the two papers side by side as an overlay "대조" view). (Creativity)
+3. Content: ask user about expert review (B6 3a) — the one lever left for Content 9. (Content)

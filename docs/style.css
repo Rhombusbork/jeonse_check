@@ -2,7 +2,7 @@
   --bg: #fbfaf7; --fg: #1d1d1b; --muted: #5d5b55; --line: #dedad2; --card: #ffffff;
   --accent: #1f5fa8; --accent-fg: #ffffff; --ok: #1c7a46; --no: #b3261e; --warn-bg: #fff4d6; --warn-line: #e0b84d;
   --chip: #eef1f5; --edge: #858178; --visited: #5917b8;
-  --small: 0.875rem; /* type scale: 4 sizes only — 0.875 / 1 / 1.25 / 1.6 rem (Shneiderman P52) */
+  --small: 0.875rem; /* type scale: 4 sizes only — 0.875 / 1 / 1.25 / 2 rem (Shneiderman P52) */
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -25,7 +25,7 @@ a[target="_blank"]::after { content: "↗" / ""; margin-left: 2px; } /* KRDS: ma
 .skip:focus { left: 16px; top: 8px; background: var(--card); padding: 4px 8px; outline-offset: -3px; } /* KRDS skip link: ring inside */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .top { border-bottom: 1px solid var(--line); padding: 24px 0 8px; }
-h1 { font-size: 1.6rem; margin: 0 0 4px; }
+h1 { font-size: 2rem; line-height: 1.25; letter-spacing: -0.02em; font-weight: 800; margin: 0 0 6px; } /* C R16: h1 2× h2 step so the title leads */
 h2 { font-size: 1.25rem; margin: 48px 0 8px; padding-top: 8px; } /* KRDS heading gap 48 PC / 32 mobile */
 @media (max-width: 600px) { h2 { margin-top: 32px; } }
 h3 { font-size: 1rem; margin: 0 0 8px; }
@@ -33,9 +33,9 @@ h3 { font-size: 1rem; margin: 0 0 8px; }
 .paper { border: 1px solid var(--line); border-radius: 4px; padding: 2px 14px 2px 8px; background: linear-gradient(225deg, var(--line) 0 7px, var(--bg) 7px); } /* folded corner: a document, not a button */
 .vs { color: var(--accent); font-weight: 700; }
 .top h1 { display: flex; align-items: center; gap: 10px; }
-.mark { width: 2rem; height: 2rem; flex: none; }
+.mark { width: 2.25rem; height: 2.25rem; flex: none; }
 h4 { font-size: 1rem; margin: 16px 0 4px; }
-.lead { margin: 0 0 8px; }
+.lead { margin: 0 0 8px; color: var(--muted); }
 .notice { font-size: var(--small); color: var(--muted); background: var(--chip); border-radius: 8px; padding: 8px 12px; }
 .toc { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 0; list-style: none; margin: 12px 0; }
 .toc a { text-decoration: none; }
@@ -72,6 +72,7 @@ dd { margin: 0; }
 .case dl { margin-top: 8px; }
 .kind { display: inline-block; font-size: var(--small); font-weight: 400; color: var(--muted); border: 1px solid var(--line); border-radius: 3px; padding: 0 12px 0 6px; background: linear-gradient(225deg, var(--line) 0 6px, var(--bg) 6px); white-space: nowrap; } /* same folded-corner paper as pair titles */
 .kinds { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+@media (max-width: 600px) { .kinds { flex-wrap: nowrap; overflow-x: auto; margin: -6px 0 6px -6px; padding: 6px 6px 8px; scrollbar-width: thin; } .kinds .tg { flex: none; } } /* C R16: one swipeable line on phones, last chip cut at the edge shows there is more; 6px pad keeps the focus ring visible */
 .kinds .tg[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
 .src { font-size: var(--small); margin: 8px 0 0; }
 .src a, #laws a { margin-right: 6px; }
