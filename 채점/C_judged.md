@@ -98,3 +98,17 @@ Weighted 7.8 → 0.4·8+0.3·9+0.2·6.5+0.1·8 = 8.0.
 1. Desktop: hero time line and stage tabs repeat each other at 1280 — make the tabs lighter or merge. (Design)
 2. Creativity: one more purpose-specific idea (e.g. pair cards show the two papers side by side as an overlay "대조" view). (Creativity)
 3. Content: ask user about expert review (B6 3a) — the one lever left for Content 9. (Content)
+
+## R17
+| Axis | before | after | Why |
+|---|---|---|---|
+| Design | 8 | 8.5 | At 1280 the hero time line and the stage tabs drew the same 5 stages as two lines 150px apart (tabs were boxes on a connector line). Tabs ≥600px are now a quiet underline strip: no boxes, no connector, small text in one line, selected = accent underline + bold + colour; height 70→40px; "5. 살면서 만기까지" no longer wraps (R17_전/후_1280.png, R17_후_768.png, R17_후_1280_dark.png). The header line is now the only "line" motif |
+| Usability | 9 | 9 | Tabs keep 3 selection cues, focus ring inset, 40px height; keyboard 179/179 |
+| Creativity | 6.5 | 6.5 | — |
+| Content | 8 | 8 | — |
+Weighted 8.0 → 0.4·8.5+0.3·9+0.2·6.5+0.1·8 = 8.2.
+
+## Next 3 (in order)
+1. Creativity: pair cards — a "대조" view that lays the two papers side by side, the field to compare highlighted on both. (Creativity + Design)
+2. Design: 1280 first screen still ends in a grey notice box; check vertical rhythm header→h2 (gap ~150px) and card density. (Design)
+3. Content: ask user about expert review (B6 3a) — the one lever left for Content 9. (Content)

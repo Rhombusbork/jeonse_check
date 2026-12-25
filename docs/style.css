@@ -129,11 +129,14 @@ ul.steps { margin: 2px 0 0; padding-left: 1.2em; }
   #stage-panel { grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); align-items: start; }
   #stage-panel > .progress, #stage-panel > .next { grid-column: 1 / -1; }
 }
-/* C design/usability: stage tabs read as a time line (계약 전 → 만기) on wider screens; phones keep wrapped buttons */
+/* C R17 design: the header time line is the one "line"; on wider screens the stage tabs become a quiet underline strip (no second line of boxes). Selected = accent underline + bold + colour; phones keep wrapped buttons */
 @media screen and (min-width: 600px) {
-  .tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 8px; position: relative; }
-  .tabs::before { content: ""; position: absolute; left: 4%; right: 4%; top: 50%; border-top: 2px solid var(--edge); }
-  .tabs button { position: relative; padding: 6px 8px; }
+  .tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 0; border-bottom: 1px solid var(--line); }
+  .tabs button { border: 0; border-bottom: 3px solid transparent; border-radius: 6px 6px 0 0; margin-bottom: -1px; background: transparent; color: var(--muted); font-size: var(--small); padding: 6px 4px; }
+  .tabs button:hover { color: var(--fg); border-bottom-color: var(--edge); }
+  .tabs button[aria-selected="true"] { background: transparent; color: var(--accent); border-bottom-color: var(--accent); }
+  .tabs button[aria-selected="true"]:hover { filter: none; }
+  .tabs button:focus-visible { outline-offset: -3px; }
 }
 .tabs button.done::after { content: " ✓" / ""; color: var(--ok); font-weight: 700; }
 .tabs button.done[aria-selected="true"]::after { color: inherit; }
