@@ -67,8 +67,8 @@ if (typeof document !== "undefined") (function () {
     parts.forEach(function (p, i) { span.appendChild(i % 2 ? link(p) : document.createTextNode(p)); });
     return span;
   }
-  function toggles(name, onPick) {
-    var g = el("div", { cls: "toggles", role: "group", "aria-label": "대조 결과" });
+  function toggles(labelId, onPick) { /* group named by its card title / question (WCAG 2.4.6) */
+    var g = el("div", { cls: "toggles", role: "group", "aria-labelledby": labelId });
     ["맞음", "다름", "모름"].forEach(function (v) {
       var b = el("button", { type: "button", cls: "tg", "data-v": v, "aria-pressed": "false", text: v });
       b.addEventListener("click", function () { /* pressing the picked one again clears it (Nielsen 3) */
@@ -106,7 +106,7 @@ if (typeof document !== "undefined") (function () {
     st.pairs.forEach(function (p, k) {
       var key = i + "-" + k;
       var card = el("article", { cls: "card pair" }, [
-        el("h3", { text: p.pair }),
+        el("h3", { id: "pair-" + key, text: p.pair }),
         el("dl", {}, [
           el("dt", { text: "무엇을 맞추나" }), el("dd", {}, [withLinks(p.what)]),
           el("dt", { text: "어디서 떼나" }), el("dd", {}, [withLinks(p.where)]),
@@ -115,13 +115,13 @@ if (typeof document !== "undefined") (function () {
         ])
       ]);
       var row = el("div", { cls: "pair-actions" });
-      var tg = toggles("p" + key, function (v) { if (v) picked[key] = v; else delete picked[key]; count(); });
+      var tg = toggles("pair-" + key, function (v) { if (v) picked[key] = v; else delete picked[key]; count(); });
       if (picked[key]) tg.querySelector('[data-v="' + picked[key] + '"]').setAttribute("aria-pressed", "true");
-      var add = el("button", { type: "button", cls: "ghost", text: "메모에 적기" });
+      var add = el("button", { type: "button", cls: "ghost", text: "메모에 적기", "aria-describedby": "pair-" + key });
       var done = el("span", { cls: "added", "aria-live": "polite" });
       add.addEventListener("click", function () {
         addToMemo("[" + st.name + "] " + p.pair + " → " + (picked[key] || "확인 전") + " : ");
-        done.textContent = ""; done.appendChild(el("a", { href: "#memo", text: "메모에 적었어요 ↓" }));
+        done.textContent = "메모에 적었어요. "; done.appendChild(el("a", { href: "#memo", text: "메모장 보기 ↓" })); /* link text names its target (WCAG 2.4.4) */
       });
       row.appendChild(tg); row.appendChild(add); row.appendChild(done); card.appendChild(row);
       panel.appendChild(card);
@@ -164,6 +164,8 @@ if (typeof document !== "undefined") (function () {
     cl.appendChild(d);
   });
 
+  function caseTitle(n) { var c = D.cases.filter(function (x) { return x.n === n; })[0]; return c ? c.title : ""; }
+
   /* 3. 연습 시나리오 */
   var sl = document.getElementById("scenario-list");
   D.scenarios.forEach(function (s) {
@@ -173,29 +175,37 @@ if (typeof document !== "undefined") (function () {
         el("tbody", {}, d.rows.map(function (r) { return el("tr", {}, [el("th", { scope: "row", text: r[0] }), el("td", { text: r[1] })]); }))]);
     }));
     var checks = el("ol", { cls: "checks" }, s.checks.map(function (c, i) {
-      return el("li", {}, [el("span", { text: c.q }), toggles("s" + s.id + i, function (v) { marks[i] = v; })]);
+      return el("li", {}, [el("span", { id: "q-" + s.id + "-" + i, text: c.q }), toggles("q-" + s.id + "-" + i, function (v) { marks[i] = v; })]);
     }));
-    var result = el("div", { cls: "reveal", hidden: "", "aria-live": "polite" });
+    var result = el("div", { cls: "reveal", hidden: "" });
+    var said = el("p", { cls: "sr", role: "status" }); /* always in the page, so the score is announced (WCAG 4.1.3) */
     var btn = el("button", { type: "button", cls: "primary", text: "정답 보기" });
     btn.addEventListener("click", function () {
       var g = gradeScenario(s.checks, marks);
-      result.textContent = "";
+      result.textContent = ""; said.textContent = s.checks.length + "개 중 " + g.right + "개 맞혔어요.";
       result.appendChild(el("p", { cls: "score", text: s.checks.length + "개 중 " + g.right + "개 맞혔어요." }));
       result.appendChild(el("ol", {}, s.checks.map(function (c, i) {
-        return el("li", { cls: marks[i] === c.a ? "ok" : "no" }, [c.q + " → 정답: " + c.a + (marks[i] ? " (내 답: " + marks[i] + ")" : "")]);
+        var ok = marks[i] === c.a; /* right/wrong said in words, not only by colour (WCAG 1.4.1) */
+        return el("li", { cls: ok ? "ok" : "no" }, [el("strong", { text: ok ? "맞혔어요" : marks[i] ? "틀렸어요" : "고르지 않았어요" }), " · " + c.q + " → 정답: " + c.a + (marks[i] ? " (내 답: " + marks[i] + ")" : "")]);
       })));
       result.appendChild(el("p", { text: s.reveal }));
-      result.appendChild(el("p", {}, ["실제 사례: ", el("a", { href: "#case-" + s.case, text: "사례 " + s.case })]));
+      result.appendChild(el("p", {}, ["실제 사례: ", el("a", { href: "#case-" + s.case, text: "사례 " + s.case + ". " + caseTitle(s.case) })]));
       result.hidden = false;
     });
     sl.appendChild(el("article", { cls: "card scenario" }, [
       el("h3", { text: s.title }),
       el("p", { cls: "meta" }, [el("span", { cls: "chip", text: s.stage }), s.allMatch ? el("span", { cls: "chip warn", text: "서류는 다 맞는 유형" }) : null]),
-      el("p", { text: s.story }), docs, el("h4", { text: "맞춰 보기" }), checks, btn, result
+      el("p", { text: s.story }), docs, el("h4", { text: "맞춰 보기" }), checks, btn, said, result
     ]));
   });
-  window.addEventListener("hashchange", function () {
-    var t = document.querySelector(location.hash); if (t && t.tagName === "DETAILS") t.open = true;
+  function openHash() { /* #case-N opens its card on load, on hash change, and on a repeat click */
+    var m = /^#case-\d+$/.exec(location.hash), t = m && document.getElementById(location.hash.slice(1));
+    if (t && t.tagName === "DETAILS") { t.open = true; t.scrollIntoView(); }
+  }
+  window.addEventListener("hashchange", openHash);
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#case-"]');
+    if (a && a.getAttribute("href") === location.hash) setTimeout(openHash, 0);
   });
 
   /* 4. 메모장 */
@@ -242,4 +252,5 @@ if (typeof document !== "undefined") (function () {
   var sb = document.getElementById("source-list");
   D.sources.forEach(function (s) { sb.appendChild(el("li", {}, [link(s.url), el("span", { cls: "used", text: " · " + s.used.join(", ") })])); });
   document.documentElement.classList.remove("loading");
+  openHash();
 })();

@@ -46,6 +46,23 @@ with sync_playwright() as p:
     log(f"focus visible: {len(nofocus)} without ring {nofocus[:5]}", bool(nofocus))
     small = pg.evaluate("[...document.querySelectorAll('a[href],button,input,select,textarea,summary')].filter(e=>e.checkVisibility()).map(e=>[e,e.getBoundingClientRect()]).filter(([e,r])=>(r.width<24||r.height<24) && getComputedStyle(e).display!=='inline').slice(0,8).map(([e,r])=>e.tagName+':'+(e.id||e.textContent.trim().slice(0,15))+' '+Math.round(r.width)+'x'+Math.round(r.height))")
     log(f"target size 24px (non-inline): {len(small)} small {small}", bool(small))
+    # WCAG 2.2 manual items made scriptable (B4): 1.4.12 text spacing, 1.4.4 user font size 200%, deep link #case-N opens
+    SPACING = "*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p,li,dd{margin-bottom:2em!important}"
+    for name, css in (("1.4.12 text spacing", SPACING), ("1.4.4 user font 200%", "html{font-size:200%!important}")):
+        for w in (320, 1280):
+            ctx = b.new_context(bypass_csp=True, viewport={"width": w, "height": 800}); pg = ctx.new_page(); pg.goto(url); pg.wait_for_timeout(200)
+            base = pg.evaluate("parseFloat(getComputedStyle(document.body).fontSize)")
+            pg.add_style_tag(content=css); pg.wait_for_timeout(100)
+            fs = pg.evaluate("parseFloat(getComputedStyle(document.body).fontSize)")
+            sw = pg.evaluate("document.documentElement.scrollWidth")
+            clip = pg.evaluate("""[...document.querySelectorAll('body *')].filter(e=>{const s=getComputedStyle(e);
+              return e.checkVisibility() && ((e.scrollWidth>e.clientWidth+1 && s.overflowX!=='visible' && s.overflowX!=='auto') || (e.scrollHeight>e.clientHeight+1 && s.overflowY==='hidden')) && !['TEXTAREA'].includes(e.tagName) && !e.classList.contains('sr')}).slice(0,5).map(e=>e.tagName+'.'+e.className)""")
+            grew = name.startswith("1.4.12") or fs >= base * 1.9
+            log(f"{name} @{w}: scrollWidth {sw}, body font {base:.0f}->{fs:.0f}px, clipped {clip}", sw > w or bool(clip) or not grew)
+            ctx.close()
+    pg = b.new_page(viewport={"width": 1280, "height": 900}); pg.goto(url.replace("index.html", "index.html#case-3")); pg.wait_for_timeout(300)
+    op = pg.evaluate("document.getElementById('case-3') && document.getElementById('case-3').open")
+    log(f"deep link #case-3 opens its card: {op}", not op)
     b.close()
     # WebKit (Safari engine): page errors / CSP console errors, widths, one tab + toggle interaction
     try:
