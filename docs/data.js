@@ -232,18 +232,19 @@ var JEONSE_DATA = {
  "laws": [
   {
    "when": "2023-04-01 (국세)",
-   "text": "임차인이 계약 뒤 임대차 시작일까지 임대인 동의 없이 미납국세 열람(보증금 1천만 원 초과), 전국 세무서. 기준금액은 시행령으로 바뀔 수 있어 ⚠️ 확인 필요. 같은 개정으로 확정일자보다 늦게 생긴 당해세는 그 몫만큼 임차인이 먼저 받아요.",
+   "text": "임차인이 계약 뒤 임대차 시작일까지 임대인 동의 없이 미납국세 열람(보증금 1천만 원 초과), 전국 세무서. 기준금액 1천만 원은 국세징수법 시행령 제97조제2항(2023-02-28 신설)에 적혀 있어요. 같은 개정으로 확정일자보다 늦게 생긴 당해세는 그 몫만큼 임차인이 먼저 받아요.",
    "src": [
     "https://mobile.newsis.com/view/NISX20230118_0002163110",
-    "https://www.lawtalk.co.kr/posts/74879"
+    "https://www.lawtalk.co.kr/posts/74879",
+    "https://elaw.klri.re.kr/kor_service/lawViewMultiContent.do?hseq=68307"
    ]
   },
   {
    "when": "2023-04-18 공포 (주택임대차보호법 제3조의7, 법률 제19356호)",
-   "text": "계약하려는 사람이 임대인에게 확정일자 부여현황(선순위 정보)·국세·지방세 납세증명서 제시를 요구할 수 있어요. 시행일은 원문 부칙 미확인 ⚠️ 확인 필요.",
+   "text": "임대인은 계약할 때 확정일자 부여현황(선순위 정보)·국세·지방세 납세증명서를 임차인에게 보여 줘야 해요(의무). 부칙에 따라 이 조항은 공포한 날(2023-04-18)부터 시행, 그 뒤 맺는 계약부터 적용돼요.",
    "src": [
     "https://www.easylaw.go.kr/CSA/template/hwp/csm/1972/3-1-2-3/parsed/content.view.html",
-    "https://elaw.klri.re.kr/kor_service/lawViewTitle.do?hseq=62659"
+    "https://elaw.klri.re.kr/kor_service/lawViewMultiContent.do?hseq=62659"
    ]
   },
   {
@@ -262,9 +263,10 @@ var JEONSE_DATA = {
   },
   {
    "when": "2023-06-01 (전세사기피해자 특별법 시행, 법률 제19425호)",
-   "text": "피해자 인정·경매 특례·조세 특례. 유효기간 연장 보도(2027-05-31까지) ⚠️ 확인 필요.",
+   "text": "피해자 인정·경매 특례·조세 특례. 2025-05-20 개정(법률 제20956호)으로 유효기간이 2027-05-31까지 2년 늘었어요. 다만 2025-05-31 이전에 처음 계약한 임차인만 적용돼요.",
    "src": [
-    "https://mobile.newsis.com/view/NISX20230530_0002320529"
+    "https://mobile.newsis.com/view/NISX20230530_0002320529",
+    "https://www.law.go.kr/LSW/lsRvsRsnListP.do?lsId=014450"
    ]
   },
   {
@@ -987,13 +989,19 @@ var JEONSE_DATA = {
    ]
   },
   {
+   "url": "https://elaw.klri.re.kr/kor_service/lawViewMultiContent.do?hseq=68307",
+   "used": [
+    "법 개정 2023-04-01"
+   ]
+  },
+  {
    "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/1972/3-1-2-3/parsed/content.view.html",
    "used": [
     "법 개정 2023-04-18"
    ]
   },
   {
-   "url": "https://elaw.klri.re.kr/kor_service/lawViewTitle.do?hseq=62659",
+   "url": "https://elaw.klri.re.kr/kor_service/lawViewMultiContent.do?hseq=62659",
    "used": [
     "법 개정 2023-04-18"
    ]
@@ -1012,6 +1020,12 @@ var JEONSE_DATA = {
   },
   {
    "url": "https://mobile.newsis.com/view/NISX20230530_0002320529",
+   "used": [
+    "법 개정 2023-06-01"
+   ]
+  },
+  {
+   "url": "https://www.law.go.kr/LSW/lsRvsRsnListP.do?lsId=014450",
    "used": [
     "법 개정 2023-06-01"
    ]
