@@ -56,3 +56,17 @@ Weighted 7.25 → 0.4·7+0.3·9+0.2·5.5+0.1·8 = 7.4.
 1. Memo looks like a checklist sheet (paper motif carried through). (Creativity + Design)
 2. Mobile: fold the 수법 filter row into one scrollable line. (Design)
 3. Header: give the page one distinctive first-screen element (e.g. 5-stage time line as the hero instead of plain text). (Design + Creativity)
+
+## R14
+| Axis | before | after | Why |
+|---|---|---|---|
+| Design | 7 | 7 | Sheet uses existing tokens (edge, line, accent, no); rules align to 28px line-height; still a text-led first screen |
+| Usability | 9 | 9 | Head line "단계 · 서류 ↔ 서류 → 판정" shows the line format to write (aria-hidden; placeholder still gives the example) |
+| Creativity | 5.5 | 6 | Paper motif now runs through all three objects: pair titles, 수법 slips, memo sheet (ruled, margin line, folded corner) |
+| Content | 8 | 8 | — |
+Weighted 7.4 → 0.4·7+0.3·9+0.2·6+0.1·8 = 7.5. Screens R14_전/후_360.png, R14_전/후_1280_dark.png.
+
+## Next 3 (in order)
+1. Header: 5-stage time line as the first-screen hero (one distinctive element). (Design + Creativity)
+2. Mobile: fold the 수법 filter row into one scrollable line. (Design)
+3. Type scale check: h1/h2/lead sizes on 1280 feel flat — give h1 more weight/size contrast. (Design)

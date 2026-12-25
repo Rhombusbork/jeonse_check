@@ -61,8 +61,11 @@
   <section id="memo" aria-labelledby="h-memo">
     <h2 id="h-memo">4. 메모장</h2>
     <p>복잡한 대조만 적어 두는 개인 메모예요. <strong>저장되지 않아요.</strong> 남기려면 내 기기에 .txt로 저장하거나 인쇄하세요. 주민등록번호·계좌번호·전화번호는 적지 마세요.</p>
+    <div class="sheet">
+    <p class="sheet-head" aria-hidden="true"><span class="sheet-title">대조 메모</span><span>단계 · 서류 ↔ 서류 → 판정</span></p>
     <label for="memo-text" class="sr">메모</label>
     <textarea id="memo-text" rows="10" spellcheck="false" autocomplete="off" placeholder="예) [잔금 당일] 등기부 을구 ↔ 계약일 등기부 → 같음. 처리현황 접수 중 없음…"></textarea>
+    </div>
     <div id="memo-warn" class="warn" role="alert" hidden>
       <p id="memo-warn-text"></p>
       <button type="button" id="memo-mask" class="primary">가리기</button>
