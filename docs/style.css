@@ -51,6 +51,10 @@ dt { font-size: 0.82rem; color: var(--muted); margin-top: 6px; }
 dd { margin: 0; }
 .pair-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
 .toggles { display: inline-flex; gap: 4px; }
+.added { font-size: 0.9rem; }
+.progress { margin: 4px 0 0; font-size: 0.9rem; color: var(--muted); }
+.undo { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+.undo p { margin: 0; }
 .tg[aria-pressed="true"][data-v="맞음"] { background: var(--ok); color: var(--bg); border-color: var(--ok); }
 .tg[aria-pressed="true"][data-v="다름"] { background: var(--no); color: var(--bg); border-color: var(--no); }
 .tg[aria-pressed="true"][data-v="모름"] { background: var(--muted); color: var(--bg); border-color: var(--muted); }
@@ -86,7 +90,7 @@ textarea { width: 100%; font: inherit; color: var(--fg); background: var(--card)
 @media print {
   body { background: #fff; color: #000; }
   a { color: #000; }
-  button, .tabs, .toc, .skip, .pair-actions { display: none !important; }
+  button, .tabs, .toc, .skip, .pair-actions, .progress, .undo { display: none !important; }
   .card { break-inside: avoid; border-color: #999; }
   body.print-memo > *:not(.print-only) { display: none !important; }
   body.print-memo .print-only { display: block; white-space: pre-wrap; font: 11pt/1.6 system-ui, sans-serif; }

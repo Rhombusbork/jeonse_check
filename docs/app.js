@@ -68,9 +68,10 @@ if (typeof document !== "undefined") (function () {
     var g = el("div", { cls: "toggles", role: "group", "aria-label": "대조 결과" });
     ["맞음", "다름", "모름"].forEach(function (v) {
       var b = el("button", { type: "button", cls: "tg", "data-v": v, "aria-pressed": "false", text: v });
-      b.addEventListener("click", function () {
-        g.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-        dirty = true; if (onPick) onPick(v);
+      b.addEventListener("click", function () { /* pressing the picked one again clears it (Nielsen 3) */
+        var off = b.getAttribute("aria-pressed") === "true";
+        g.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", !off && x === b ? "true" : "false"); });
+        dirty = true; if (onPick) onPick(off ? null : v);
       });
       g.appendChild(b);
     });
@@ -79,7 +80,7 @@ if (typeof document !== "undefined") (function () {
   var memo = document.getElementById("memo-text");
   function addToMemo(line) {
     memo.value += (memo.value && !/\n$/.test(memo.value) ? "\n" : "") + line + "\n";
-    memo.dispatchEvent(new Event("input")); memo.focus();
+    memo.dispatchEvent(new Event("input")); /* stay in place; the caller shows feedback (Nielsen 1) */
   }
 
   /* 1. 시점별 대조 */
@@ -93,6 +94,12 @@ if (typeof document !== "undefined") (function () {
     if (fromUser) history.replaceState(null, "", "#stage-" + (i + 1)); /* deep link to the picked stage */
     panel.textContent = "";
     var st = D.stages[i];
+    var prog = el("p", { cls: "progress", role: "status" });
+    function count() {
+      var n = st.pairs.filter(function (_, k) { return picked[i + "-" + k]; }).length;
+      prog.textContent = st.pairs.length + "쌍 중 " + n + "쌍 확인했어요." + (n === st.pairs.length ? " 이 시점은 다 봤어요." : "");
+    }
+    count(); panel.appendChild(prog);
     st.pairs.forEach(function (p, k) {
       var key = i + "-" + k;
       var card = el("article", { cls: "card pair" }, [
@@ -105,13 +112,15 @@ if (typeof document !== "undefined") (function () {
         ])
       ]);
       var row = el("div", { cls: "pair-actions" });
-      var tg = toggles("p" + key, function (v) { picked[key] = v; });
+      var tg = toggles("p" + key, function (v) { if (v) picked[key] = v; else delete picked[key]; count(); });
       if (picked[key]) tg.querySelector('[data-v="' + picked[key] + '"]').setAttribute("aria-pressed", "true");
       var add = el("button", { type: "button", cls: "ghost", text: "메모에 적기" });
+      var done = el("span", { cls: "added", "aria-live": "polite" });
       add.addEventListener("click", function () {
         addToMemo("[" + st.name + "] " + p.pair + " → " + (picked[key] || "확인 전") + " : ");
+        done.textContent = ""; done.appendChild(el("a", { href: "#memo", text: "메모에 적었어요 ↓" }));
       });
-      row.appendChild(tg); row.appendChild(add); card.appendChild(row);
+      row.appendChild(tg); row.appendChild(add); row.appendChild(done); card.appendChild(row);
       panel.appendChild(card);
     });
   }
@@ -188,8 +197,9 @@ if (typeof document !== "undefined") (function () {
 
   /* 4. 메모장 */
   var warn = document.getElementById("memo-warn"), warnText = document.getElementById("memo-warn-text");
-  memo.addEventListener("input", function () {
+  memo.addEventListener("input", function (e) {
     dirty = dirty || memo.value.length > 0;
+    if (e && e.isTrusted && beforeMask !== null) { beforeMask = null; undoBox.hidden = true; }
     var hits = findSecrets(memo.value);
     warn.hidden = hits.length === 0;
     if (hits.length) {
@@ -197,8 +207,15 @@ if (typeof document !== "undefined") (function () {
       warnText.textContent = kinds.join("·") + "처럼 보이는 숫자가 " + hits.length + "개 있어요. 여기엔 안 적는 게 안전해요.";
     }
   });
+  var undoBox = document.getElementById("memo-undo"), beforeMask = null;
   document.getElementById("memo-mask").addEventListener("click", function () {
+    beforeMask = memo.value;
     memo.value = maskSecrets(memo.value); memo.dispatchEvent(new Event("input"));
+    undoBox.hidden = false; document.getElementById("memo-undo-btn").focus();
+  });
+  document.getElementById("memo-undo-btn").addEventListener("click", function () { /* Nielsen 3: undo the mask */
+    if (beforeMask !== null) { memo.value = beforeMask; beforeMask = null; memo.dispatchEvent(new Event("input")); }
+    undoBox.hidden = true; memo.focus();
   });
   document.getElementById("memo-save").addEventListener("click", function () {
     var blob = new Blob([memo.value], { type: "text/plain;charset=utf-8" });

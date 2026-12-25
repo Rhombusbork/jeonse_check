@@ -9,5 +9,5 @@ ok: focus visible: 0 without ring []
 ok: target size 24px (non-inline): 0 small []
 ok: webkit 360: scrollWidth 360, errors [], tab click ok
 ok: webkit 1280: scrollWidth 1280, errors [], tab click ok
-ok: lighthouse mobile: {'performance': 100, 'accessibility': 100, 'best-practices': 100, 'seo': '91 (robots-txt CSP exception)'} LCP 1.35s CLS 0.000 TBT 0ms; audits<1: ['robots-txt', 'llms-txt', 'ard-schema', 'network-dependency-tree-insight']
+ok: lighthouse mobile: {'performance': 100, 'accessibility': 100, 'best-practices': 100, 'seo': '91 (robots-txt CSP exception)'} LCP 1.40s CLS 0.000 TBT 0ms; audits<1: ['robots-txt', 'llms-txt', 'ard-schema', 'network-dependency-tree-insight']
 ok: lighthouse desktop: {'performance': 100, 'accessibility': 100, 'best-practices': 100, 'seo': '91 (robots-txt CSP exception)'} LCP 0.32s CLS 0.000 TBT 0ms; audits<1: ['robots-txt', 'llms-txt', 'ard-schema', 'network-dependency-tree-insight']
