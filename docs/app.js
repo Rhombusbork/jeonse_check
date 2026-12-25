@@ -69,6 +69,11 @@ if (typeof document !== "undefined") (function () {
     (kids || []).forEach(function (c) { if (c) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
     return e;
   }
+  function pairTitle(t) { /* "A ↔ B" → two paper tags joined by a connector; text order unchanged for screen readers */
+    var sides = t.split(" ↔ ");
+    if (sides.length !== 2) return [t];
+    return [el("span", { cls: "paper", text: sides[0] }), el("span", { cls: "vs", text: " ↔ " }), el("span", { cls: "paper", text: sides[1] })];
+  }
   function ext(u, text) { /* new window said in words for screen readers, ↗ for eyes (KRDS link: 새 창 열림) */
     return el("a", { href: u, target: "_blank", rel: "noopener noreferrer", translate: "no" }, [text, el("span", { cls: "sr", text: " (새 창)" })]);
   }
@@ -126,7 +131,7 @@ if (typeof document !== "undefined") (function () {
     st.pairs.forEach(function (p, k) {
       var key = i + "-" + k;
       var card = el("article", { cls: "card pair" }, [
-        el("h3", { id: "pair-" + key, text: p.pair }),
+        el("h3", { id: "pair-" + key, cls: "pair-h" }, pairTitle(p.pair)), /* C design: two papers meeting — the site's one idea */
         el("dl", {}, [
           el("dt", { text: "무엇을 맞추나" }), el("dd", {}, [withLinks(p.what)]),
           el("dt", { text: "어디서 떼나" }), el("dd", {}, [withLinks(p.where)]),
