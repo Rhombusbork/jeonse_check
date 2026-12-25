@@ -140,3 +140,17 @@ Weighted 8.4 → 8.4 (no gain; one more no-gain round → change approach per ru
 1. Creativity: when 다름 is picked, show the band split (mismatch mark) on the papers — verdict drawn on the same picture. (Creativity)
 2. Design: ≥1280 empty right side — try a right rail (stage progress / memo count) or widen pair grid to 3 columns. (Design)
 3. Content: ask user about expert review (B6 3a) — the one lever left for Content 9. (Content)
+
+## R20
+| Axis | before | after | Why |
+|---|---|---|---|
+| Design | 8.5 | 8.5 | Same shapes and tokens; the mark sits in the existing gutter between the papers (R20_전/후_360.png, R20_후_1280_dark.png) |
+| Usability | 9 | 9 | Verdict now also shows on the picture, next to the band, not only on the button and card edge; words unchanged (pressed button); keyboard 179/179, axe 0 |
+| Creativity | 7.5 | 8 | The verdict is drawn on the same picture: 다름 → the highlighter band breaks at the paper edge and the right piece sits 7px lower (the field doesn't line up) with ≠ in the gap; 맞음 → = in the gap. 3-way pairs break into 3 pieces |
+| Content | 8 | 8 | — |
+Weighted 8.4 → 0.4·8.5+0.3·9+0.2·8+0.1·8 = 8.5.
+
+## Next 3 (in order)
+1. Design: ≥1280 empty right side — try a right rail (stage progress / memo count) or widen pair grid. (Design)
+2. Creativity: practice scenario answers drawn on the same paper picture (band per question). (Creativity)
+3. Content: ask user about expert review (B6 3a) — the one lever left for Content 9. (Content)
