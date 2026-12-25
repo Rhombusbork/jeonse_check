@@ -147,12 +147,15 @@ ul.steps { margin: 2px 0 0; padding-left: 1.2em; }
 @media print { .card.pair { border-left-width: 1px; } }
 /* C usability: rail TOC — at >=1240px the 5-section TOC sits fixed in the left margin (outside the 860px column), current section bold with a bar */
 @media screen and (min-width: 1240px) {
-  .top nav { position: fixed; top: 24px; left: calc(50% - 430px - 204px); width: 188px; max-height: calc(100vh - 48px); overflow-y: auto; } /* 200% font: scroll inside, never off-screen */
+  .top nav { position: fixed; top: 24px; width: 188px; max-height: calc(100vh - 48px); overflow-y: auto; } /* 200% font: scroll inside, never off-screen */
   .top { padding-bottom: 24px; } /* C R19: TOC moved to rail, header closes 24/24 */
   .top .toc { flex-direction: column; gap: 4px; margin: 0; font-size: var(--small); border-left: 2px solid var(--line); }
   .top .toc a { display: block; padding: 4px 0 4px 12px; margin-left: -2px; border-left: 2px solid transparent; color: var(--muted); }
   .top .toc a:visited { color: var(--muted); }
   .top .toc a[aria-current] { color: var(--fg); font-weight: 700; border-left-color: var(--accent); }
+  /* C R21 design: rail (188+16) + column (860) centred as one group, so left and right margins match (was: column centred, rail left, ~210px empty right) */
+  .wrap { margin-left: calc(50% - 328px); margin-right: auto; }
+  .top nav { left: calc(50% - 532px); }
 }
 /* C design + creativity: the 5 stages as a time line on the first screen (links open that stage; done stage turns green with a check) */
 .line { list-style: none; padding: 0; margin: 16px 0 12px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: relative; }

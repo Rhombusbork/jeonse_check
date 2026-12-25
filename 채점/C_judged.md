@@ -154,3 +154,17 @@ Weighted 8.4 → 0.4·8.5+0.3·9+0.2·8+0.1·8 = 8.5.
 1. Design: ≥1280 empty right side — try a right rail (stage progress / memo count) or widen pair grid. (Design)
 2. Creativity: practice scenario answers drawn on the same paper picture (band per question). (Creativity)
 3. Content: ask user about expert review (B6 3a) — the one lever left for Content 9. (Content)
+
+## R21
+| Axis | before | after | Why |
+|---|---|---|---|
+| Design | 8.5 | 9 | At ≥1240 the rail + column are centred as one group (equal ~108px margins at 1280) instead of a centred column with the rail stuck left and ~210px empty right — the last composition flaw named in R19. Type, spacing and paper language consistent across 360/1280/dark (R21_전/후_1280.png, R21_후_1280_dark.png) |
+| Usability | 9 | 9 | Same words, order, controls; keyboard 179/179 |
+| Creativity | 8 | 8 | — |
+| Content | 8 | 8 | — |
+Weighted 8.5 → 0.4·9+0.3·9+0.2·8+0.1·8 = 8.7.
+
+## Next 3 (in order)
+1. Creativity: practice scenario answers drawn on the same paper picture (band per question, break on 다름). (Creativity)
+2. Creativity: 수법 cases — show which paper pair "looked right" with the same = mark, so the twist reads as a picture. (Creativity)
+3. Content: ask user about expert review (B6 3a) — the one lever left for Content 9. (Content)
