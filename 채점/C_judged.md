@@ -112,3 +112,17 @@ Weighted 8.0 → 0.4·8.5+0.3·9+0.2·6.5+0.1·8 = 8.2.
 1. Creativity: pair cards — a "대조" view that lays the two papers side by side, the field to compare highlighted on both. (Creativity + Design)
 2. Design: 1280 first screen still ends in a grey notice box; check vertical rhythm header→h2 (gap ~150px) and card density. (Design)
 3. Content: ask user about expert review (B6 3a) — the one lever left for Content 9. (Content)
+
+## R18
+| Axis | before | after | Why |
+|---|---|---|---|
+| Design | 8.5 | 8.5 | Pair cards keep the same type and spacing; the paper tags now join their sheet bodies (one shape per paper), so the card top reads as a picture, not a tag row (R18_전/후_360_at.png, R18_후_1280_dark_at.png) |
+| Usability | 9 | 9 | "무엇을 맞추나" text moved into the band (eyes) and a visually hidden dt/dd (screen readers): same words, same order; keyboard 179/179, axe 0 |
+| Creativity | 6.5 | 7.5 | One purpose-only idea: the papers lie side by side and one highlighter band crosses all of them on the field to compare — "same field on both papers" shown before reading. 3-way pairs get 3 sheets |
+| Content | 8 | 8 | Band text is the existing "what" field, nothing new |
+Weighted 8.2 → 0.4·8.5+0.3·9+0.2·7.5+0.1·8 = 8.4.
+
+## Next 3 (in order)
+1. Design: 1280 first screen still ends in a grey notice box; check vertical rhythm header→h2 (gap ~150px) and card density. (Design)
+2. Creativity: when 다름 is picked, show the band split (mismatch mark) on the papers — verdict drawn on the same picture. (Creativity)
+3. Content: ask user about expert review (B6 3a) — the one lever left for Content 9. (Content)

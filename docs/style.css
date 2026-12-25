@@ -1,7 +1,7 @@
 :root {
   --bg: #fbfaf7; --fg: #1d1d1b; --muted: #5d5b55; --line: #dedad2; --card: #ffffff;
   --accent: #1f5fa8; --accent-fg: #ffffff; --ok: #1c7a46; --no: #b3261e; --warn-bg: #fff4d6; --warn-line: #e0b84d;
-  --chip: #eef1f5; --edge: #858178; --visited: #5917b8;
+  --chip: #eef1f5; --mark: #fbe38a; --edge: #858178; --visited: #5917b8;
   --small: 0.875rem; /* type scale: 4 sizes only — 0.875 / 1 / 1.25 / 2 rem (Shneiderman P52) */
   color-scheme: light dark;
 }
@@ -9,7 +9,7 @@
   :root {
     --bg: #161615; --fg: #ecebe7; --muted: #bbb9b3; --line: #3a3935; --card: #201f1d;
     --accent: #8cb8ee; --accent-fg: #0d1b2b; --ok: #6cc795; --no: #f29891; --warn-bg: #3a3014; --warn-line: #a3852e;
-    --chip: #2b2d31; --edge: #7d7a72; --visited: #c4a7f2;
+    --chip: #2b2d31; --mark: #4d4214; --edge: #7d7a72; --visited: #c4a7f2;
   }
 }
 * { box-sizing: border-box; }
@@ -164,3 +164,16 @@ ul.steps { margin: 2px 0 0; padding-left: 1.2em; }
 .line a.done .line-c::after { content: " ✓" / ""; color: var(--ok); }
 .line-c { font-weight: 400; color: var(--muted); }
 @media print { .line { display: none; } }
+/* C R18 creativity: pair card = the papers side by side (title tags are the paper tops), one highlighter band crosses them all on the field to compare */
+.duo { display: grid; gap: 0; align-items: stretch; }
+.duo2 { grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr); }
+.duo3 { grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1fr) 20px minmax(0, 1fr); }
+.pair-h.duo { margin: 0; }
+.pair-h.duo .paper { border-bottom: 0; border-radius: 4px 4px 0 0; padding: 4px 16px 4px 8px; }
+.pair-h.duo .vs { align-self: end; text-align: center; padding-bottom: 2px; }
+.sheets { grid-template-rows: 14px auto 14px; margin-bottom: 8px; }
+.sb { grid-row: 1 / 4; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 4px 4px;
+  background: linear-gradient(var(--line), var(--line)) 8px 6px / 60% 2px no-repeat, linear-gradient(var(--line), var(--line)) 8px calc(100% - 6px) / 40% 2px no-repeat, var(--bg); } /* faint text lines: a page, not a box */
+.sb.c1 { grid-column: 1; } .sb.c3 { grid-column: 3; } .sb.c5 { grid-column: 5; }
+.band { grid-column: 1 / -1; grid-row: 2; position: relative; margin: 0 4px; padding: 4px 8px; background: var(--mark); color: var(--fg); font-size: var(--small); font-weight: 700; text-align: center; border-radius: 2px; }
+@media print { .band { background: none; border: 1px solid #000; } }

@@ -133,10 +133,17 @@ if (typeof document !== "undefined") (function () {
     count(); panel.appendChild(prog);
     st.pairs.forEach(function (p, k) {
       var key = i + "-" + k;
+      var n = p.pair.split(" ↔ ").length, duo = n > 1 && !/https?:/.test(p.what) ? " duo duo" + n : "", sheets = null;
+      if (duo) { /* C R18 creativity: the papers laid side by side, one highlighter band across all of them = the field to compare; eyes only, words stay in the dl */
+        sheets = el("div", { cls: "sheets" + duo, "aria-hidden": "true" });
+        for (var j = 0; j < n; j++) sheets.appendChild(el("span", { cls: "sb c" + (2 * j + 1) }));
+        sheets.appendChild(el("span", { cls: "band", text: p.what }));
+      }
       var card = el("article", { cls: "card pair" }, [
-        el("h3", { id: "pair-" + key, cls: "pair-h" }, pairTitle(p.pair)), /* C design: two papers meeting — the site's one idea */
+        el("h3", { id: "pair-" + key, cls: "pair-h" + duo }, pairTitle(p.pair)), /* C design: two papers meeting — the site's one idea */
+        sheets,
         el("dl", {}, [
-          el("dt", { text: "무엇을 맞추나" }), el("dd", {}, [withLinks(p.what)]),
+          el("dt", { cls: duo ? "sr" : "", text: "무엇을 맞추나" }), el("dd", { cls: duo ? "sr" : "" }, [withLinks(p.what)]),
           el("dt", { text: "어디서 떼나" }), el("dd", {}, [withLinks(p.where)]),
           el("dt", { text: "다르면" }), el("dd", {}, [withLinks(p.ifdiff)]),
           el("dt", { text: "할 일" }), el("dd", {}, [withLinks(p.todo)])
