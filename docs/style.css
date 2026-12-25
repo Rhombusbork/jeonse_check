@@ -197,3 +197,7 @@ ul.steps { margin: 2px 0 0; padding-left: 1.2em; }
 /* C R23 creativity: 수법 cases in the same picture — the papers agree (=), and what sank the deposit sits outside them as a dashed slip */
 .case .pic { margin: 8px 0 4px; }
 .gap { margin: 8px 4px 0; padding: 4px 8px; border: 1px dashed var(--no); border-radius: 2px; color: var(--fg); font-size: var(--small); font-weight: 700; text-align: center; }
+.sub { margin-top: 32px; } /* C content R27: limits + official help routes */
+.limits { padding-left: 1.2em; }
+.limits li { margin: 6px 0; }
+a[href^="tel:"] { white-space: nowrap; }

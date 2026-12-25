@@ -238,3 +238,12 @@ Weighted 0.4·9+0.3·9+0.2·9+0.1·8.5 = 8.95. Second round in a row with no gai
 1. Content, new approach (no expert needed): show 확인일 per law/case source on the site; a short "이 사이트가 판단하지 않는 것" limit note; official free legal-help routes (대한법률구조공단 132 already linked? check) — each from an official source.
 2. Content: ask user about expert review (B6 3a).
 3. Creativity: practice questions (before reveal) — highlight the doc-table rows each question compares on focus.
+
+## R27 (approach change after 2 no-gain rounds)
+| Axis | before | after | Why |
+|---|---|---|---|
+| Design | 9 | 9 | New section 5 blocks reuse h3 + list styles; tel links nowrap |
+| Usability | 9 | 9 | Keyboard 190/190; help routes reachable from footer link "상담 창구 자세히" |
+| Creativity | 9 | 9 | — |
+| Content | 8.5 | 9 | All 14 cases + 7 laws already match sources (R24–26); now the page states what it does NOT judge (safety, live lookups, personal legal advice) and gives sourced official free help routes (법무부 moj 177: 132 무료법률상담 + 임대차분쟁조정위원회; korea.kr 2025-12-22: 전세피해지원센터 7곳, 1533-8119 / 1588-1663, 법률상담 무료). Stale footer count (48 vs 52) fixed. Not 10: no expert review shown |
+Weighted 0.4·9+0.3·9+0.2·9+0.1·9 = 9.0. C stop condition met. Remaining stop blocker: B6 93% (3a expert review) → user.
