@@ -107,3 +107,8 @@ textarea { width: 100%; font: inherit; color: var(--fg); background: var(--card)
 .next { margin-top: 4px; justify-self: start; }
 .all { margin: 8px 0; }
 ul.steps { margin: 2px 0 0; padding-left: 1.2em; }
+/* B8 user taste "화면분할": wide screens put stage cards in two columns (auto-fit: one column again at 200% font) */
+@media screen and (min-width: 900px) {
+  #stage-panel { grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); align-items: start; }
+  #stage-panel > .progress, #stage-panel > .next { grid-column: 1 / -1; }
+}

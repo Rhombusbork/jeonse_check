@@ -10,3 +10,4 @@ date	category	pass	fail	na	score	note
 2026-12-25	B6 Stanford	13	1	0	93%	before 7/14=50%; fixed source-type chips (공식/언론/변호사 해설), author line, GitHub issues contact, last-checked date; 3a expertise justified (no expert review, ask user)
 2026-12-26	B7 NN/g domain	60	4	7	94%	before 52/64=81%; tabs/accordions/plain language; fixed next-stage button, bold selected tab, expand-all, print opens all + all stages, prevent as list, glossary 대항력·당해세 (law.go.kr), 전세사기 in description; 2 justified (tab rows, 3-word label), 2 open (13 long sentences)
 2026-12-26	B7 NN/g domain	62	2	7	97%	R8: 6 case sentences 16-29 words split (max 14); 2 justified (tab rows, 3-word label)
+2026-12-26	B8 taste	26	1	7	96%	before 22/27=81%; fixed stage 5 name, header/footer duplicate notices, 2-column stage cards >=900px; 1 justified (no back-to-top)
